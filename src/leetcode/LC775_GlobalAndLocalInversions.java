@@ -9,13 +9,16 @@ package leetcode;
 //          Return true if the number of global inversions is equal to the number of local inversions.
 //
 // =================================================================================================
-// 💡 TECHNIQUE: MERGE SORT INVERSION COUNTING ➔ O(N) PERMUTATION INVARIANT (58 ms ➔ 1 ms ⚡)
+// 💡 TECHNIQUE: MERGE SORT INVERSION COUNTING ➔ OPTIMIZED MERGE SORT ➔ O(N) INVARIANT (58 ms ➔ 40 ms ➔ 1 ms ⚡)
 // =================================================================================================
 // - Mechanics & Insights:
-//     1. Approach 1 (Merge Sort Global Inversions — Krish's Solve, 58 ms):
+//     1. Approach 1 (Merge Sort Global Inversions — Krish's Initial Solve, 58 ms):
 //        Count adjacent local inversions in O(N), then count all global inversions in O(N log N)
 //        using Lecture 76's Merge Sort inversion counter, and check (globalInv == localInv).
-//     2. Approach 2 (O(N) Permutation Displacement Invariant — 1 ms Beats 100%):
+//     2. Approach 2 (Optimized Merge Sort — Krish's Tuned Solve, 40 ms):
+//        Pre-allocate temp[] ONCE outside recursion (zero heap allocations per merge) and skip
+//        merge() whenever nums[mid] <= nums[mid + 1] (0 split inversions when already sorted).
+//     3. Approach 3 (O(N) Permutation Displacement Invariant — 1 ms Beats 100%):
 //        Every local inversion is ALREADY a global inversion. Thus, global == local if and only if
 //        there is NO non-local inversion (no pair i, j with j >= i + 2 and nums[i] > nums[j]).
 //        Because nums is a permutation of [0 .. n - 1], any element displaced by more than 1 from
@@ -86,7 +89,68 @@ public class LC775_GlobalAndLocalInversions {
         return (globalInv == localInv);
     }
 
-    // Approach 2: O(N) Permutation Displacement Invariant (1 ms Beats 100%)
+    // Approach 2: Optimized Merge Sort (Single temp[] + Sorted-Slice Skip — 40 ms)
+    static int mergeOpt(int[] nums, int[] temp, int s, int e, int mid) {
+        int i = s;
+        int j = mid + 1;
+        int k = s;
+        int inv = 0;
+        while (i <= mid && j <= e) {
+            if (nums[i] <= nums[j]) {
+                temp[k] = nums[i];
+                i++;
+            } else {
+                inv += (mid - i + 1);
+                temp[k] = nums[j];
+                j++;
+            }
+            k++;
+        }
+        while (i <= mid) {
+            temp[k] = nums[i];
+            i++;
+            k++;
+        }
+        while (j <= e) {
+            temp[k] = nums[j];
+            j++;
+            k++;
+        }
+        for (int x = s; x <= e; x++) {
+            nums[x] = temp[x];
+        }
+        return inv;
+    }
+
+    static int mergeSortOpt(int[] nums, int[] temp, int s, int e) {
+        if (s >= e) {
+            return 0;
+        }
+        int mid = s + (e - s) / 2;
+        int leftInv = mergeSortOpt(nums, temp, s, mid);
+        int rightInv = mergeSortOpt(nums, temp, mid + 1, e);
+        if (nums[mid] <= nums[mid + 1]) {
+            return leftInv + rightInv;
+        }
+        int mergeInv = mergeOpt(nums, temp, s, e, mid);
+        return (leftInv + rightInv + mergeInv);
+    }
+
+    public boolean isIdealPermutationFastMerge(int[] nums) {
+        int localInv = 0;
+        int i = 0;
+        while ((i + 1) < nums.length) {
+            if (nums[i] > nums[i + 1]) {
+                localInv++;
+            }
+            i++;
+        }
+        int[] temp = new int[nums.length];
+        int globalInv = mergeSortOpt(nums, temp, 0, nums.length - 1);
+        return (globalInv == localInv);
+    }
+
+    // Approach 3: O(N) Permutation Displacement Invariant (1 ms Beats 100%)
     public boolean isIdealPermutationOptimal(int[] nums) {
         for (int i = 0; i < nums.length; i++) {
             if (Math.abs(nums[i] - i) > 1) {

@@ -78,3 +78,10 @@ class QuickSortRandomized {
   - Every element satisfies `arr[i] <= pivot`, so `pivotIndex` always lands at `end`!
   - Even with a randomized pivot, 2-way Quick Sort splits into `(N - 1)` and `0` $\implies \mathcal{O}(N^2)$!
   - **Fix in Practice:** Use **3-Way QuickSort (Dutch National Flag)** (`< pivot`, `== pivot`, `> pivot`) to skip equal elements, OR use **Merge Sort** which guarantees $\mathcal{O}(N \log N)$ on every input!
+
+---
+
+## 4. Revision FAQ: Do I Need to Remember Randomized Pivot?
+- **In Interviews / Whiteboard Tracing:** Explaining fixed-pivot (`arr[start]` or `arr[end]`) is completely fine—interviewers care about your `partition()` logic. **Just mention:** *"To prevent $\mathcal{O}(N^2)$ on sorted inputs, I'd randomize the pivot."*
+- **On Online Judges (LeetCode / GFG / Codeforces):** **Yes, it's important!** Almost every online judge deliberately includes already-sorted test cases (`[1, 2, 3, ..., N]`) to TLE fixed-pivot Quick Sort.
+- **Easy 1-Line Rule:** Just swap a random index into `arr[start]` (`start + (int)(Math.random() * (end - start + 1))` or `start + rand.nextInt(end - start + 1)`)—the rest of your `partition()` stays 100% identical!

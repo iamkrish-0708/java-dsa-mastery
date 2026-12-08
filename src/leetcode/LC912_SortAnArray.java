@@ -88,6 +88,59 @@ public class LC912_SortAnArray {
         return nums;
     }
 
+    // Approach 2: Randomized Quick Sort (Lecture 77 — 1770 ms due to all-duplicate O(N^2) test cases)
+    static int partition(int[] arr, int start, int end) {
+        int randIdx = start + (int) (Math.random() * (end - start + 1));
+        int t = arr[start];
+        arr[start] = arr[randIdx];
+        arr[randIdx] = t;
+
+        int pivot = arr[start];
+        int count = 0;
+        for (int i = start + 1; i <= end; i++) {
+            if (arr[i] <= pivot) {
+                count++;
+            }
+        }
+        int pivotIndex = count + start;
+
+        arr[start] = arr[pivotIndex];
+        arr[pivotIndex] = pivot;
+
+        int x = start;
+        int y = end;
+        while (x < pivotIndex && y > pivotIndex) {
+            while (arr[x] <= pivot) {
+                x++;
+            }
+            while (arr[y] > pivot) {
+                y--;
+            }
+            if (x < pivotIndex && y > pivotIndex) {
+                int temp = arr[x];
+                arr[x] = arr[y];
+                arr[y] = temp;
+                x++;
+                y--;
+            }
+        }
+        return pivotIndex;
+    }
+
+    static void quickSort(int[] arr, int start, int end) {
+        if (start >= end) {
+            return;
+        }
+        int pivotIndex = partition(arr, start, end);
+        quickSort(arr, start, pivotIndex - 1);
+        quickSort(arr, pivotIndex + 1, end);
+    }
+
+    public int[] sortArrayQuick(int[] nums) {
+        quickSort(nums, 0, nums.length - 1);
+        return nums;
+    }
+
     public static void main(String[] args) {
         LC912_SortAnArray solver = new LC912_SortAnArray();
 

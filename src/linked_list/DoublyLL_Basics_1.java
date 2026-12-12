@@ -147,6 +147,16 @@ public class DoublyLL_Basics_1 {
             back = back.previous;
             posB--;
         }
+        /*
+         * MISTAKE STUDY #1 (Odd-Length Middle Node Skipped):
+         * BEFORE: Loop stopped at (front != back), so for odd-sized lists (e.g. size=5, mid=3),
+         *         or single-node lists (size=1), the middle node where front == back was NEVER checked!
+         * AFTER:  Check (front == back) after the loop to inspect the exact middle node once.
+         */
+        if(front == back && front.data == target){
+            System.out.println("\nSearch successfull target " + target + " found at " + posF + " position.");
+            return;
+        }
         System.out.println("\nSearch unsuccessfull / Target not found");
     }
 
@@ -173,6 +183,15 @@ public class DoublyLL_Basics_1 {
             }
             front = front.next;
             back = back.previous;
+        }
+        /*
+         * MISTAKE STUDY #2 (Odd-Length Middle Node Skipped in Update):
+         * BEFORE: Same as search() — when front == back on an odd-length list, the middle node wasn't updated.
+         * AFTER:  Check (front == back) after the loop so the middle node is also checked & updated.
+         */
+        if(front == back && front.data == oldVal){
+            flag = true;
+            front.data = newVal;
         }
         if(flag){
             System.out.println("\n Old Value("+oldVal+") changed to new value("+newVal+") in list.");
@@ -222,11 +241,19 @@ public class DoublyLL_Basics_1 {
             System.out.println("\n Invalid position!");
             return;
         }
+        /*
+         * MISTAKE STUDY #3 (Double size-- in delAtPosition):
+         * BEFORE: if(pos == 1){ delAtHead(); }  // delAtHead() already does size--,
+         *         else if(pos == size){ delAtTail(); } // AND then fell through to size-- at the bottom!
+         * AFTER:  Add `return;` inside both branches so size is only decremented once.
+         */
         if(pos == 1){
             delAtHead();
+            return;
         }
         else if(pos == size){
             delAtTail();
+            return;
         }
         else{
             Node curr = head;

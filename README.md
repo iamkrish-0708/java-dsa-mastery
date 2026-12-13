@@ -40,8 +40,8 @@ This is my personal practice ground and learning archive. It is structured to he
 | Metric | Count |
 | :--- | :---: |
 | **LeetCode Solutions (`src/leetcode/LC*.java`)** | 157 |
-| **Markdown Revision Notes (`*.md`)** | 34 |
-| **Top-Level Packages (`src/*/`)** | 15 |
+| **Markdown Revision Notes (`*.md`)** | 35 |
+| **Top-Level Packages (`src/*/`)** | 14 |
 | **LeetCode Index** | [`src/leetcode/INDEX.md`](./src/leetcode/INDEX.md) |
 <!-- COUNTS_END -->
 

@@ -31,7 +31,9 @@ src/
 ├── binarySearch/         # Binary Search implementations and boundary patterns
 ├── bitwiseOperator/      # Bitwise manipulation and binary logic
 ├── strings/              # String algorithms and sliding window drills
-├── recursion/            # Recursion call stack traces, include-exclude patterns, and notes
+├── recursion/            # Recursion call stack traces, backtracking, Merge/Quick Sort, and notes
+├── linked_list/          # Singly & Doubly Linked List implementations from scratch and notes
+├── revision/             # 12-Session spaced-repetition Master DSA Revision Plan
 ├── arrayQuestionSolving/ # Array-focused problem solving
 └── leetcode/             # Standalone LeetCode solutions with approach breakdowns
 ```

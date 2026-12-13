@@ -5,7 +5,7 @@ package leetcode;
 // Problem: Given the head of a linked list, remove the nth node from the end of the list and return its head.
 //
 // =================================================================================================
-// 💡 TECHNIQUE: TWO-PASS SIZE COUNTING & ONE-PASS GAP POINTERS (KRISH'S SOLVE - 0 ms ⚡)
+// 💡 TECHNIQUE: TWO-PASS SIZE COUNTING & ONE-PASS GAP POINTERS (KRISH'S SOLVES - 0 ms ⚡)
 // =================================================================================================
 // - Mechanics:
 //     1. Approach 1 (Two-Pass Size Counting — Krish's Accepted Solve, 0 ms):
@@ -13,10 +13,11 @@ package leetcode;
 //        - Head-Removal Guard: If size == n, the head itself must be removed -> return head.next.
 //        - Pass 2: nodeIndex = size - n is the 1-based position of the predecessor node!
 //          Hop (nodeIndex - 1) steps from head to land on prev, then bypass nodeToBeRemoved.
-//     2. Approach 2 (One-Pass Two Pointers + Dummy Node):
-//        - Create dummy -> head; start slow = dummy, fast = dummy.
-//        - Advance fast by (n + 1) steps so the gap between slow and fast is n nodes.
-//        - Move both together until fast == null; slow lands right before the target node!
+//     2. Approach 2 (One-Pass Two Pointers Without Dummy — Krish's Accepted Solve, 0 ms):
+//        - Advance fast n steps ahead of head.
+//        - If fast == null, the head itself is the nth node from the end -> return head.next.
+//        - Otherwise advance slow (from head) and fast together until fast.next == null,
+//          landing slow directly on the predecessor node!
 //
 // Complexity:
 //   - Time Complexity: O(N) — Linear traversal.
@@ -73,22 +74,6 @@ public class LC19_RemoveNthNodeFromEndOfList {
         }
         slow.next = slow.next.next;
         return head;
-    }
-
-    // Approach 3: One-Pass Two Pointers with Dummy Node (0 ms Beats 100%)
-    public ListNode removeNthFromEndOnePass(ListNode head, int n) {
-        ListNode dummy = new ListNode(0, head);
-        ListNode slow = dummy;
-        ListNode fast = dummy;
-        for (int i = 0; i <= n; i++) {
-            fast = fast.next;
-        }
-        while (fast != null) {
-            slow = slow.next;
-            fast = fast.next;
-        }
-        slow.next = slow.next.next;
-        return dummy.next;
     }
 
     private static void printList(ListNode head) {

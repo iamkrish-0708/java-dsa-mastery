@@ -5,8 +5,10 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-LEETCODE_DIR = ROOT / "src" / "leetcode"
+SRC_DIR = ROOT / "src"
+LEETCODE_DIR = SRC_DIR / "leetcode"
 INDEX_PATH = LEETCODE_DIR / "INDEX.md"
+README_PATH = ROOT / "README.md"
 
 FILENAME_RE = re.compile(r"^LC(\d+)_(.+)\.java$")
 DIFFICULTY_RE = re.compile(r"(?:Difficulty\s*:\s*|//\s*Difficulty\s*:\s*)(Easy|Medium|Hard)", re.IGNORECASE)
@@ -68,6 +70,25 @@ def main() -> None:
     lines.append("")
     INDEX_PATH.write_text("\n".join(lines), encoding="utf-8")
     print(f"Generated {INDEX_PATH} with {len(rows)} entries.")
+
+    if README_PATH.exists():
+        readme = README_PATH.read_text(encoding="utf-8")
+        notes_count = sum(1 for _ in SRC_DIR.rglob("*.md"))
+        pkgs_count = sum(1 for p in SRC_DIR.iterdir() if p.is_dir())
+        table = "\n".join([
+            "<!-- COUNTS_START -->",
+            "| Metric | Count |",
+            "| :--- | :---: |",
+            f"| **LeetCode Solutions (`src/leetcode/LC*.java`)** | {len(rows)} |",
+            f"| **Markdown Revision Notes (`*.md`)** | {notes_count} |",
+            f"| **Top-Level Packages (`src/*/`)** | {pkgs_count} |",
+            "| **LeetCode Index** | [`src/leetcode/INDEX.md`](./src/leetcode/INDEX.md) |",
+            "<!-- COUNTS_END -->",
+        ])
+        updated = re.sub(r"<!-- COUNTS_START -->.*?<!-- COUNTS_END -->", table, readme, flags=re.DOTALL)
+        if updated != readme:
+            README_PATH.write_text(updated, encoding="utf-8")
+            print(f"Updated {README_PATH} counts (LC={len(rows)}, Notes={notes_count}, Pkgs={pkgs_count}).")
 
 
 if __name__ == "__main__":

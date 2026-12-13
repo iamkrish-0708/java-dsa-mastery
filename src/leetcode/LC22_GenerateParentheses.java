@@ -59,8 +59,10 @@ public class LC22_GenerateParentheses {
         // Test 1: n = 3 -> 5 combinations (C_3 = 5):
         // ["((()))","(()())","(())()","()(())","()()()"]
         System.out.println("Test 1 (n=3): " + solver.generateParenthesis(3));
+        System.out.println("Test 1 Expected: [((())), (()()), (())(), ()(()), ()()()]"); // [added]
 
         // Test 2: n = 1 -> ["()"]
         System.out.println("Test 2 (n=1): " + solver.generateParenthesis(1));
+        System.out.println("Test 2 Expected: [()]"); // [added]
     }
 }

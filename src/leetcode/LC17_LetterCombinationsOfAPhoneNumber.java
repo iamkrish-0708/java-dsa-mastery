@@ -67,8 +67,10 @@ public class LC17_LetterCombinationsOfAPhoneNumber {
 
         // Test 1: "23" -> ["ad","ae","af","bd","be","bf","cd","ce","cf"]
         System.out.println("Test 1 (\"23\"): " + solver.letterCombinations("23"));
+        System.out.println("Test 1 Expected: [ad, ae, af, bd, be, bf, cd, ce, cf]"); // [added]
 
         // Test 2: "2" -> ["a","b","c"]
         System.out.println("Test 2 (\"2\"): " + solver.letterCombinations("2"));
+        System.out.println("Test 2 Expected: [a, b, c]"); // [added]
     }
 }

@@ -48,15 +48,18 @@ public class LC1431_KidsWithTheGreatestNumberOfCandies {
         int[] candies1 = {2, 3, 5, 1, 3};
         int extra1 = 3;
         System.out.println("Test 1 Result: " + solver.kidsWithCandies(candies1, extra1));
+        System.out.println("Test 1 Expected: [true, true, true, false, true]"); // [added]
 
         // Test 2: candies = [4,2,1,1,2], extraCandies = 1 -> [true,false,false,false,false]
         int[] candies2 = {4, 2, 1, 1, 2};
         int extra2 = 1;
         System.out.println("Test 2 Result: " + solver.kidsWithCandies(candies2, extra2));
+        System.out.println("Test 2 Expected: [true, false, false, false, false]"); // [added]
 
         // Test 3: candies = [12,1,12], extraCandies = 10 -> [true,false,true]
         int[] candies3 = {12, 1, 12};
         int extra3 = 10;
         System.out.println("Test 3 Result: " + solver.kidsWithCandies(candies3, extra3));
+        System.out.println("Test 3 Expected: [true, false, true]"); // [added]
     }
 }

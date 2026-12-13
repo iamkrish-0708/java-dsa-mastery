@@ -23,7 +23,11 @@ public class HospitalTriage {
         icuSeverity.offer(30);
         icuSeverity.offer(65);
         int priorityDeque1=icuSeverity.poll();
-        System.out.println(icuSeverity);
+        System.out.println("ICU served first (highest severity): " + priorityDeque1); // [added]
+        System.out.println("Remaining ICU queue: " + icuSeverity); // [added]
+        while (!icuSeverity.isEmpty()) { // [added]
+            System.out.println("ICU served next: " + icuSeverity.poll()); // [added]
+        } // [added]
 
 
     }

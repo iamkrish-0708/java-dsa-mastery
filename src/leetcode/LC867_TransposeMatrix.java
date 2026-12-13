@@ -34,10 +34,10 @@ public class LC867_TransposeMatrix {
 
         int[][] mat1 = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
         int[][] res1 = solver.transpose(mat1);
-        System.out.println("Test 1: " + Arrays.deepToString(res1));
+        System.out.println("Test 1: " + Arrays.deepToString(res1) + " (Expected: [[1, 4, 7], [2, 5, 8], [3, 6, 9]])"); // [added]
 
         int[][] mat2 = {{1, 2, 3}, {4, 5, 6}};
         int[][] res2 = solver.transpose(mat2);
-        System.out.println("Test 2: " + Arrays.deepToString(res2));
+        System.out.println("Test 2: " + Arrays.deepToString(res2) + " (Expected: [[1, 4], [2, 5], [3, 6]])"); // [added]
     }
 }

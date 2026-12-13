@@ -92,8 +92,10 @@ public class LC90_SubsetsII {
         int[] test1 = {1, 2, 2};
         System.out.println("Test 1 [1,2,2] (Optimal): " + solver.subsetsWithDup(test1));
         System.out.println("Test 1 [1,2,2] (HashSet): " + solver.subsetsWithDupHashSet(test1));
+        System.out.println("Test 1 Expected: [[], [1], [1, 2], [1, 2, 2], [2], [2, 2]] (6 subsets)"); // [added]
 
         int[] test2 = {0};
         System.out.println("Test 2 [0] (Optimal): " + solver.subsetsWithDup(test2));
+        System.out.println("Test 2 Expected: [[], [0]]"); // [added]
     }
 }

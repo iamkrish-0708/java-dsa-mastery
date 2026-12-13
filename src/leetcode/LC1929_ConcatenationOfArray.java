@@ -33,9 +33,11 @@ public class LC1929_ConcatenationOfArray {
         // Test 1: [1,2,1] -> [1,2,1,1,2,1]
         int[] nums1 = {1, 2, 1};
         System.out.println("Test 1 Result: " + Arrays.toString(solver.getConcatenation(nums1)));
+        System.out.println("Test 1 Expected: [1, 2, 1, 1, 2, 1]"); // [added]
 
         // Test 2: [1,3,2,1] -> [1,3,2,1,1,3,2,1]
         int[] nums2 = {1, 3, 2, 1};
         System.out.println("Test 2 Result: " + Arrays.toString(solver.getConcatenation(nums2)));
+        System.out.println("Test 2 Expected: [1, 3, 2, 1, 1, 3, 2, 1]"); // [added]
     }
 }

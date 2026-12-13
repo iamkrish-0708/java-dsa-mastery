@@ -44,12 +44,12 @@ public class LC905_SortArrayByParity {
         LC905_SortArrayByParity solver = new LC905_SortArrayByParity();
 
         int[] test1 = {3, 1, 2, 4};
-        System.out.println("Test 1: [3, 1, 2, 4] -> " + Arrays.toString(solver.sortArrayByParity(test1)));
+        System.out.println("Test 1: [3, 1, 2, 4] -> " + Arrays.toString(solver.sortArrayByParity(test1)) + " (Expected: [2, 4, 3, 1] or evens before odds)"); // [added]
 
         int[] test2 = {0};
-        System.out.println("Test 2: [0]          -> " + Arrays.toString(solver.sortArrayByParity(test2)));
+        System.out.println("Test 2: [0]          -> " + Arrays.toString(solver.sortArrayByParity(test2)) + " (Expected: [0])"); // [added]
 
         int[] test3 = {1, 3, 5, 2, 4, 6};
-        System.out.println("Test 3: [1, 3, 5, 2, 4, 6] -> " + Arrays.toString(solver.sortArrayByParity(test3)));
+        System.out.println("Test 3: [1, 3, 5, 2, 4, 6] -> " + Arrays.toString(solver.sortArrayByParity(test3)) + " (Expected: [2, 4, 6, 1, 3, 5] or evens before odds)"); // [added]
     }
 }

@@ -127,5 +127,6 @@ public class LC37_SudokuSolver {
         for (char[] row : board) {
             System.out.println(new String(row));
         }
+        System.out.println("Expected row 0: 534678912"); // [added]
     }
 }

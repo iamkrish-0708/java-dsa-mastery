@@ -29,4 +29,12 @@ public class LC744_FindSmallestLetterGreaterThanTarget {
         }
         return ans;
     }
+
+    // [added]
+    public static void main(String[] args) {
+        LC744_FindSmallestLetterGreaterThanTarget solver = new LC744_FindSmallestLetterGreaterThanTarget();
+        System.out.println("Test 1: (['c','f','j'], 'a') -> " + solver.nextGreatestLetter(new char[]{'c', 'f', 'j'}, 'a') + " (Expected: c)");
+        System.out.println("Test 2: (['c','f','j'], 'c') -> " + solver.nextGreatestLetter(new char[]{'c', 'f', 'j'}, 'c') + " (Expected: f)");
+        System.out.println("Test 3: (['x','x','y','y'], 'z') -> " + solver.nextGreatestLetter(new char[]{'x', 'x', 'y', 'y'}, 'z') + " (Expected: x)");
+    }
 }

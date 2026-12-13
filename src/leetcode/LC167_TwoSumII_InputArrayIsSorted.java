@@ -52,11 +52,14 @@ public class LC167_TwoSumII_InputArrayIsSorted {
 
         int[] test1 = {2, 7, 11, 15};
         System.out.println("Test 1 [2,7,11,15], target 9: " + Arrays.toString(solver.twoSum(test1, 9))); // [1, 2]
+        System.out.println("Test 1 Expected: [1, 2]"); // [added]
 
         int[] test2 = {2, 3, 4};
         System.out.println("Test 2 [2,3,4], target 6: " + Arrays.toString(solver.twoSum(test2, 6))); // [1, 3]
+        System.out.println("Test 2 Expected: [1, 3]"); // [added]
 
         int[] test3 = {-1, 0};
         System.out.println("Test 3 [-1,0], target -1: " + Arrays.toString(solver.twoSum(test3, -1))); // [1, 2]
+        System.out.println("Test 3 Expected: [1, 2]"); // [added]
     }
 }

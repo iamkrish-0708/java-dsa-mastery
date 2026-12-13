@@ -139,25 +139,32 @@ public class BasicProblems {
         Scanner sc = new Scanner(System.in);
 
         // PRINT NAME REPETITIVELY USING RECURSION
+        // [added] fallback to sample inputs when run without keyboard input
         String name;
-        System.out.println("ENTER YOU'R NAME:");
-        name = sc.nextLine();
         int no;
-        System.out.println("Number OF PRINTS:");
-        no=sc.nextInt();
+        int n;
+        int x;
+        if(!sc.hasNextLine()){
+            name = "Krish";
+            no = 2;
+            n = 5;
+            x = 5;
+        } else {
+            System.out.println("ENTER YOU'R NAME:");
+            name = sc.nextLine();
+            System.out.println("Number OF PRINTS:");
+            no=sc.hasNextInt() ? sc.nextInt() : 2;
+            System.out.println("ENTER n = ");
+            n=sc.hasNextInt() ? sc.nextInt() : 5;
+            System.out.println("ENTER x =");
+            x = sc.hasNextInt() ? sc.nextInt() : 5;
+        }
         System.out.println(PrintName(no,name,0));
 
-
         //PRINT 1 TO N USING RECURSION
-        int n;
-        System.out.println("ENTER n = ");
-        n=sc.nextInt();
         System.out.println(Print1toN(n,1));
 
         //PRINT N TO 1 USING RECURSION
-        int x;
-        System.out.println("ENTER x =");
-        x = sc.nextInt();
         PrintNto1(x);
 
         //PRINT ARRAY USING RECURSION

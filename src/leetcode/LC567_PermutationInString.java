@@ -40,4 +40,12 @@ public class LC567_PermutationInString {
         }
         return false;
     }
+
+    // [added]
+    public static void main(String[] args) {
+        LC567_PermutationInString solver = new LC567_PermutationInString();
+        System.out.println("Test 1: (\"ab\", \"eidbaooo\") -> " + solver.checkInclusion("ab", "eidbaooo") + " (Expected: true)");
+        System.out.println("Test 2: (\"ab\", \"eidboaoo\") -> " + solver.checkInclusion("ab", "eidboaoo") + " (Expected: false)");
+        System.out.println("Test 3: (\"abc\", \"a\") -> " + solver.checkInclusion("abc", "a") + " (Expected: false)");
+    }
 }

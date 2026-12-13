@@ -3,6 +3,7 @@ package leetcode;
 /**
  * Mock class to simulate LeetCode's GuessGame parent class API.
  */
+// [added] LeetCode-provided stub for LC374
 class GuessGame {
     static int pickedNumber = 6;
 

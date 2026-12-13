@@ -26,4 +26,13 @@ public class LC342_PowerOfFour {
         }
         return isPowerOfFour(n / 4);
     }
+
+    // [added]
+    public static void main(String[] args) {
+        LC342_PowerOfFour solver = new LC342_PowerOfFour();
+        System.out.println("Test 1: 16 -> " + solver.isPowerOfFour(16) + " (Expected: true)");
+        System.out.println("Test 2: 5 -> " + solver.isPowerOfFour(5) + " (Expected: false)");
+        System.out.println("Test 3: 1 -> " + solver.isPowerOfFour(1) + " (Expected: true)");
+        System.out.println("Test 4: 0 -> " + solver.isPowerOfFour(0) + " (Expected: false)");
+    }
 }

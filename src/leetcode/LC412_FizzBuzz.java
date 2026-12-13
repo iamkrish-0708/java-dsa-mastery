@@ -67,8 +67,8 @@ public class LC412_FizzBuzz {
 
     public static void main(String[] args) {
         LC412_FizzBuzz solver = new LC412_FizzBuzz();
-        System.out.println("n = 3: " + solver.fizzBuzz(3));   // ["1", "2", "Fizz"]
-        System.out.println("n = 5: " + solver.fizzBuzz(5));   // ["1", "2", "Fizz", "4", "Buzz"]
-        System.out.println("n = 15: " + solver.fizzBuzz(15)); // ends with "FizzBuzz"
+        System.out.println("n = 3: " + solver.fizzBuzz(3) + " (Expected: [1, 2, Fizz])"); // [added]
+        System.out.println("n = 5: " + solver.fizzBuzz(5) + " (Expected: [1, 2, Fizz, 4, Buzz])"); // [added]
+        System.out.println("n = 15: " + solver.fizzBuzz(15) + " (Expected ends with: FizzBuzz)"); // [added]
     }
 }

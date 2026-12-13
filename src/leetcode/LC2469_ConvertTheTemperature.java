@@ -27,8 +27,10 @@ public class LC2469_ConvertTheTemperature {
 
         // Test 1: celsius = 36.50 -> [309.65000, 97.70000]
         System.out.println("Test 1 Result: " + Arrays.toString(solver.convertTemperature(36.50)));
+        System.out.println("Test 1 Expected: [309.65, 97.7]"); // [added]
 
         // Test 2: celsius = 122.11 -> [395.26000, 251.79800]
         System.out.println("Test 2 Result: " + Arrays.toString(solver.convertTemperature(122.11)));
+        System.out.println("Test 2 Expected: [395.26, 251.798]"); // [added]
     }
 }

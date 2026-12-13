@@ -34,10 +34,12 @@ public class LC75_SortColors {
         System.out.println("Original 1: " + Arrays.toString(nums1));
         solver.sortColors(nums1);
         System.out.println("Sorted 1:   " + Arrays.toString(nums1));
+        System.out.println("Expected 1: [0, 0, 1, 1, 2, 2]"); // [added]
 
         int[] nums2 = {2, 0, 1};
         System.out.println("Original 2: " + Arrays.toString(nums2));
         solver.sortColors(nums2);
         System.out.println("Sorted 2:   " + Arrays.toString(nums2));
+        System.out.println("Expected 2: [0, 1, 2]"); // [added]
     }
 }

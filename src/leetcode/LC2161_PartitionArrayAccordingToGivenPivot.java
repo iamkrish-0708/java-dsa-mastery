@@ -99,9 +99,11 @@ public class LC2161_PartitionArrayAccordingToGivenPivot {
         // Test 1: [9,12,5,10,14,3,10], pivot = 10 -> [9,5,3,10,10,12,14]
         int[] nums1 = {9, 12, 5, 10, 14, 3, 10};
         System.out.println("Test 1 (5 ms): " + Arrays.toString(solver.pivotArray(nums1, 10)));
+        System.out.println("Test 1 Expected: [9, 5, 3, 10, 10, 12, 14]"); // [added]
 
         // Test 2: [-3,4,3,2], pivot = 2 -> [-3,2,4,3]
         int[] nums2 = {-3, 4, 3, 2};
         System.out.println("Test 2 (5 ms): " + Arrays.toString(solver.pivotArray(nums2, 2)));
+        System.out.println("Test 2 Expected: [-3, 2, 4, 3]"); // [added]
     }
 }

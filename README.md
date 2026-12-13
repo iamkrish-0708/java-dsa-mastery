@@ -1,5 +1,7 @@
 # Java DSA Working Notebook
 
+[![Java CI](https://github.com/iamkrish-0708/java-dsa-mastery/actions/workflows/ci.yml/badge.svg)](https://github.com/iamkrish-0708/java-dsa-mastery/actions/workflows/ci.yml)
+
 Personal repository containing my daily Java implementations of Data Structures, Algorithms, and Object-Oriented Programming concepts.
 
 ---
@@ -11,7 +13,35 @@ This is my personal practice ground and learning archive. It is structured to he
 2. Analyze Time & Space complexity on paper and verify the behavior through code.
 3. Archive LeetCode problem solutions alongside their optimization notes and common traps.
 
-The directory structure below reflects the modular packages maintained across my learning journey.
+---
+
+## ⚙️ Requirements & Quick Start
+
+- **JDK:** **JDK 21+** (Compiles cleanly on JDK 21 in CI; `.idea/misc.xml` pins JDK 25 locally).
+- **Compile all sources:**
+  ```bash
+  javac -d out $(find src -name '*.java')
+  ```
+  *(On Windows PowerShell: `$files = Get-ChildItem -Path src -Recurse -Filter *.java | ForEach-Object { $_.FullName }; javac -d out $files`)*
+- **Run a single file:**
+  ```bash
+  java -cp out leetcode.LC53_MaximumSubarray
+  ```
+- **Run automated check suite (20 core LC problems):**
+  ```bash
+  java -cp out testutil.RunAllChecks
+  ```
+
+---
+
+## 📊 Repository Counts
+
+| Metric | Count |
+| :--- | :---: |
+| **LeetCode Solutions (`src/leetcode/LC*.java`)** | 157 |
+| **Markdown Revision Notes (`*.md`)** | 33 |
+| **Top-Level Packages (`src/*/`)** | 15 |
+| **LeetCode Index** | [`src/leetcode/INDEX.md`](./src/leetcode/INDEX.md) |
 
 ---
 
@@ -27,16 +57,31 @@ src/
 │   └── polymorphism/     # Overloading and dynamic method dispatch
 ├── collections/          # Java Collections Framework (List, Set, Queue implementations)
 ├── complexity/           # Big-O asymptotic analysis notes
-├── sortingAlgo/          # Standard comparison-based sorting algorithms
-├── binarySearch/         # Binary Search implementations and boundary patterns
-├── bitwiseOperator/      # Bitwise manipulation and binary logic
+├── sorting/              # Standard comparison-based sorting algorithms
+├── binarysearch/         # Binary Search implementations and boundary patterns
+├── bitwise/              # Bitwise manipulation and binary logic
 ├── strings/              # String algorithms and sliding window drills
 ├── recursion/            # Recursion call stack traces, backtracking, Merge/Quick Sort, and notes
-├── linked_list/          # Singly & Doubly Linked List implementations from scratch and notes
-├── revision/             # 12-Session spaced-repetition Master DSA Revision Plan
-├── arrayQuestionSolving/ # Array-focused problem solving
+├── linkedlist/           # Singly & Doubly Linked List implementations from scratch and notes
+├── revision/             # 12-Session spaced-repetition Master DSA Revision Plan & session stubs
+├── arrays/               # Array-focused problem solving
+├── testutil/             # Lightweight check helper (TestUtil) and 20-problem runner (RunAllChecks)
 └── leetcode/             # Standalone LeetCode solutions with approach breakdowns
+    ├── INDEX.md          # Auto-generated index of all LeetCode solutions
+    └── notes/            # Detailed LeetCode problem notes
 ```
+
+---
+
+## 🗺️ Proposed Next Topics Roadmap
+
+Upcoming DSA modules aligned with the lowercase package convention:
+- `stackqueue/` — Monotonic Stack, Queue, Deque, Sliding Window Maximum
+- `hashing/` — Custom HashMap/HashSet drills and frequency patterns
+- `trees/` — Binary Trees, BSTs, Traversals, LCA, Diameter
+- `heaps/` — PriorityQueue, Top-K Elements, Median Finder
+- `graphs/` — BFS, DFS, Topological Sort, Shortest Paths, DSU
+- `dp/` — Memoization, Tabulation, Knapsack, LIS/LCS, Grid DP
 
 ---
 *Maintained by [Krish](https://github.com/iamkrish-0708).*

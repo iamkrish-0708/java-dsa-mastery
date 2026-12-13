@@ -90,10 +90,12 @@ public class LC39_CombinationSum {
         int target1 = 7;
         System.out.println("Test 1 [2,3,6,7], target 7 (Include/Exclude 3ms): " + solver.combinationSum(c1, target1));
         System.out.println("Test 1 [2,3,6,7], target 7 (For-Loop Pruning 1ms):  " + solver.combinationSumOptimized(c1, target1));
+        System.out.println("Test 1 Expected: [[2, 2, 3], [7]]"); // [added]
 
         int[] c2 = {2, 3, 5};
         int target2 = 8;
         System.out.println("Test 2 [2,3,5], target 8 (Include/Exclude 3ms):   " + solver.combinationSum(c2, target2));
         System.out.println("Test 2 [2,3,5], target 8 (For-Loop Pruning 1ms):    " + solver.combinationSumOptimized(c2, target2));
+        System.out.println("Test 2 Expected: [[2, 2, 2, 2], [2, 3, 3], [3, 5]]"); // [added]
     }
 }

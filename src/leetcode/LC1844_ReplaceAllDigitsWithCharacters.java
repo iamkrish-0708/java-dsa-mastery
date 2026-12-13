@@ -33,7 +33,7 @@ public class LC1844_ReplaceAllDigitsWithCharacters {
             char ch = s.charAt(i - 1);
             int n = s.charAt(i) - '0';
             sb.append(ch);
-            sb.append(ch += n);
+            sb.append((char) (ch + n)); // [added] explicit cast avoids lossy-conversions warning
         }
         if ((s.length() & 1) != 0) {
             sb.append(s.charAt(s.length() - 1));

@@ -28,4 +28,12 @@ public class LC1047_RemoveAllAdjacentDuplicatesInString {
         }
         return sb.toString();
     }
+
+    // [added]
+    public static void main(String[] args) {
+        LC1047_RemoveAllAdjacentDuplicatesInString solver = new LC1047_RemoveAllAdjacentDuplicatesInString();
+        System.out.println("Test 1: \"abbaca\" -> " + solver.removeDuplicates("abbaca") + " (Expected: ca)");
+        System.out.println("Test 2: \"azxxzy\" -> " + solver.removeDuplicates("azxxzy") + " (Expected: ay)");
+        System.out.println("Test 3: \"a\" -> " + solver.removeDuplicates("a") + " (Expected: a)");
+    }
 }

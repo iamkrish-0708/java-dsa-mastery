@@ -41,4 +41,13 @@ public class LC326_PowerOfThree {
         if (n % 3 != 0) return false;
         return isPowerOfThreeOptimal(n / 3);
     }
+
+    // [added]
+    public static void main(String[] args) {
+        LC326_PowerOfThree solver = new LC326_PowerOfThree();
+        System.out.println("Test 1: 27 -> " + solver.isPowerOfThree(27) + " (Expected: true)");
+        System.out.println("Test 2: 0 -> " + solver.isPowerOfThree(0) + " (Expected: false)");
+        System.out.println("Test 3: -1 -> " + solver.isPowerOfThree(-1) + " (Expected: false)");
+        System.out.println("Test 4: 1 -> " + solver.isPowerOfThree(1) + " (Expected: true)");
+    }
 }

@@ -60,11 +60,14 @@ public class LC2094_FindingThreeDigitEvenNumbers {
 
         int[] digits1 = {2, 1, 3, 0};
         System.out.println("Test 1: [2, 1, 3, 0]    -> " + Arrays.toString(solver.findEvenNumbers(digits1)));
+        System.out.println("Test 1 Expected: [102, 120, 130, 132, 210, 230, 302, 310, 312, 320]"); // [added]
 
         int[] digits2 = {2, 2, 8, 8, 2};
         System.out.println("Test 2: [2, 2, 8, 8, 2] -> " + Arrays.toString(solver.findEvenNumbers(digits2)));
+        System.out.println("Test 2 Expected: [222, 228, 282, 288, 822, 828, 882]"); // [added]
 
         int[] digits3 = {3, 7, 5};
         System.out.println("Test 3: [3, 7, 5]       -> " + Arrays.toString(solver.findEvenNumbers(digits3)));
+        System.out.println("Test 3 Expected: []"); // [added]
     }
 }

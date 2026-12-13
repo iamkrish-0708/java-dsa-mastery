@@ -3,6 +3,7 @@ package leetcode;
 /**
  * Mock class to simulate LeetCode's VersionControl parent class API.
  */
+// [added] LeetCode-provided stub for LC278
 class VersionControl {
     static int badVersionTarget = 4;
 

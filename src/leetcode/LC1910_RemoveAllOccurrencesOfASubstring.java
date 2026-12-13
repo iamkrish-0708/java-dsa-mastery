@@ -16,4 +16,12 @@ public class LC1910_RemoveAllOccurrencesOfASubstring {
         }
         return s;
     }
+
+    // [added]
+    public static void main(String[] args) {
+        LC1910_RemoveAllOccurrencesOfASubstring solver = new LC1910_RemoveAllOccurrencesOfASubstring();
+        System.out.println("Test 1: (\"daabcbaabcbc\", \"abc\") -> " + solver.removeOccurrences("daabcbaabcbc", "abc") + " (Expected: dab)");
+        System.out.println("Test 2: (\"axxxxyyyyb\", \"xy\") -> " + solver.removeOccurrences("axxxxyyyyb", "xy") + " (Expected: ab)");
+        System.out.println("Test 3: (\"abc\", \"xyz\") -> " + solver.removeOccurrences("abc", "xyz") + " (Expected: abc)");
+    }
 }

@@ -106,10 +106,12 @@ public class LC40_CombinationSumII {
         int target1 = 8;
         System.out.println("Test 1 [10,1,2,7,6,1,5], target 8 (Binary):  " + solver.combinationSum2(c1, target1));
         System.out.println("Test 1 [10,1,2,7,6,1,5], target 8 (ForLoop): " + solver.combinationSum2ForLoop(c1, target1));
+        System.out.println("Test 1 Expected: [[1, 1, 6], [1, 2, 5], [1, 7], [2, 6]]"); // [added]
 
         int[] c2 = {2, 5, 2, 1, 2};
         int target2 = 5;
         System.out.println("Test 2 [2,5,2,1,2], target 5 (Binary):  " + solver.combinationSum2(c2, target2));
         System.out.println("Test 2 [2,5,2,1,2], target 5 (ForLoop): " + solver.combinationSum2ForLoop(c2, target2));
+        System.out.println("Test 2 Expected: [[1, 2, 2], [5]]"); // [added]
     }
 }

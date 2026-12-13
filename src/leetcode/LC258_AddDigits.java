@@ -30,4 +30,12 @@ public class LC258_AddDigits {
         }
         return addDigits(ans);
     }
+
+    // [added]
+    public static void main(String[] args) {
+        LC258_AddDigits solver = new LC258_AddDigits();
+        System.out.println("Test 1: 38 -> " + solver.addDigits(38) + " (Expected: 2)");
+        System.out.println("Test 2: 0 -> " + solver.addDigits(0) + " (Expected: 0)");
+        System.out.println("Test 3: 9 -> " + solver.addDigits(9) + " (Expected: 9)");
+    }
 }

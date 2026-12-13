@@ -50,7 +50,7 @@ public class LC78_Subsets {
         LC78_Subsets solver = new LC78_Subsets();
         int[] nums = {1, 2, 3};
         List<List<Integer>> result = solver.subsets(nums);
-        System.out.println("Subsets count: " + result.size()); // 2^3 = 8
+        System.out.println("Subsets count: " + result.size() + " (Expected: 8)"); // [added]
         System.out.println("Result: " + result);
     }
 }

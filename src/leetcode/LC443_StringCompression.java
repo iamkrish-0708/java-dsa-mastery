@@ -40,4 +40,18 @@ public class LC443_StringCompression {
         }
         return w;
     }
+
+    // [added]
+    public static void main(String[] args) {
+        LC443_StringCompression solver = new LC443_StringCompression();
+        char[] t1 = {'a', 'a', 'b', 'b', 'c', 'c', 'c'};
+        int len1 = solver.compress(t1);
+        System.out.println("Test 1: " + new String(t1, 0, len1) + " len=" + len1 + " (Expected: 6)");
+        char[] t2 = {'a'};
+        int len2 = solver.compress(t2);
+        System.out.println("Test 2: " + new String(t2, 0, len2) + " len=" + len2 + " (Expected: 1)");
+        char[] t3 = {'a', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b', 'b'};
+        int len3 = solver.compress(t3);
+        System.out.println("Test 3: " + new String(t3, 0, len3) + " len=" + len3 + " (Expected: 4)");
+    }
 }

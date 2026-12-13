@@ -52,4 +52,12 @@ public class LC1281_SubtractProductAndSumOfDigits {
         d.add(digit);
         digitsEvalList(num, d);
     }
+
+    // [added]
+    public static void main(String[] args) {
+        LC1281_SubtractProductAndSumOfDigits solver = new LC1281_SubtractProductAndSumOfDigits();
+        System.out.println("Test 1: 234 -> " + solver.subtractProductAndSum(234) + " (Expected: 15)");
+        System.out.println("Test 2: 4421 -> " + solver.subtractProductAndSum(4421) + " (Expected: 21)");
+        System.out.println("Test 3: 1 -> " + solver.subtractProductAndSum(1) + " (Expected: 0)");
+    }
 }

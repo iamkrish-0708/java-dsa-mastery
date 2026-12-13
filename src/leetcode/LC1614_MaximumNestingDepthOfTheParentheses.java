@@ -28,4 +28,12 @@ public class LC1614_MaximumNestingDepthOfTheParentheses {
         }
         return depth;
     }
+
+    // [added]
+    public static void main(String[] args) {
+        LC1614_MaximumNestingDepthOfTheParentheses solver = new LC1614_MaximumNestingDepthOfTheParentheses();
+        System.out.println("Test 1: \"(1+(2*3)+((8)/4))+1\" -> " + solver.maxDepth("(1+(2*3)+((8)/4))+1") + " (Expected: 3)");
+        System.out.println("Test 2: \"(1)+((2))+(((3)))\" -> " + solver.maxDepth("(1)+((2))+(((3)))") + " (Expected: 3)");
+        System.out.println("Test 3: \"1\" -> " + solver.maxDepth("1") + " (Expected: 0)");
+    }
 }

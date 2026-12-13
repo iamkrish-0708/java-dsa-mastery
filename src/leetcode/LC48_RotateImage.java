@@ -58,6 +58,7 @@ public class LC48_RotateImage {
         solver.rotate(matrix1);
         System.out.println("Rotated 90° Clockwise Matrix 1:");
         printMatrix(matrix1);
+        System.out.println("Matrix 1 Expected row 0: [7, 4, 1]"); // [added]
 
         // Test 2: 4x4 Matrix
         int[][] matrix2 = {
@@ -71,6 +72,7 @@ public class LC48_RotateImage {
         solver.rotate(matrix2);
         System.out.println("Rotated 90° Clockwise Matrix 2:");
         printMatrix(matrix2);
+        System.out.println("Matrix 2 Expected row 0: [15, 13, 2, 5]"); // [added]
     }
 
     private static void printMatrix(int[][] matrix) {

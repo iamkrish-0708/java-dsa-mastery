@@ -27,4 +27,13 @@ public class LC509_FibonacciNumber {
         int ans = fib(n - 1) + fib(n - 2);
         return ans;
     }
+
+    // [added]
+    public static void main(String[] args) {
+        LC509_FibonacciNumber solver = new LC509_FibonacciNumber();
+        System.out.println("Test 1: 2 -> " + solver.fib(2) + " (Expected: 1)");
+        System.out.println("Test 2: 3 -> " + solver.fib(3) + " (Expected: 2)");
+        System.out.println("Test 3: 4 -> " + solver.fib(4) + " (Expected: 3)");
+        System.out.println("Test 4: 0 -> " + solver.fib(0) + " (Expected: 0)");
+    }
 }

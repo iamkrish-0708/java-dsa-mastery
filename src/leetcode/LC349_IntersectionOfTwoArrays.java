@@ -106,7 +106,9 @@ public class LC349_IntersectionOfTwoArrays {
         System.out.println("Approach 1 Test 1: " + Arrays.toString(solver.intersectionApproach1(nums1, nums2)));
         System.out.println("Approach 2 Test 1: " + Arrays.toString(solver.intersectionApproach2(nums1, nums2)));
         System.out.println("Approach 3 Test 1: " + Arrays.toString(solver.intersection(nums1, nums2)));
+        System.out.println("Test 1 Expected: [2]"); // [added]
 
         System.out.println("Approach 3 Test 2: " + Arrays.toString(solver.intersection(nums3, nums4)));
+        System.out.println("Test 2 Expected: [4, 9] (any order)"); // [added]
     }
 }

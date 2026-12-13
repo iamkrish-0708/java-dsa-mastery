@@ -80,8 +80,10 @@ public class LC1313_DecompressRunLengthEncodedList {
         int[] test1 = {1, 2, 3, 4};
         System.out.println("Test 1 [1,2,3,4] (Optimal):   " + Arrays.toString(solver.decompressRLElist(test1)));
         System.out.println("Test 1 [1,2,3,4] (ArrayList): " + Arrays.toString(solver.decompressRLElistArrayList(test1)));
+        System.out.println("Test 1 Expected: [2, 4, 4, 4]"); // [added]
 
         int[] test2 = {1, 1, 2, 3};
         System.out.println("Test 2 [1,1,2,3] (Optimal):   " + Arrays.toString(solver.decompressRLElist(test2)));
+        System.out.println("Test 2 Expected: [1, 3, 3]"); // [added]
     }
 }

@@ -64,11 +64,14 @@ public class LC46_Permutations {
 
         int[] test1 = {1, 2, 3};
         System.out.println("Test 1 [1,2,3]: " + solver.permute(test1));
+        System.out.println("Test 1 Expected: 6 permutations"); // [added]
 
         int[] test2 = {0, 1};
         System.out.println("Test 2 [0,1]:   " + solver.permute(test2));
+        System.out.println("Test 2 Expected: [[0, 1], [1, 0]]"); // [added]
 
         int[] test3 = {1};
         System.out.println("Test 3 [1]:     " + solver.permute(test3));
+        System.out.println("Test 3 Expected: [[1]]"); // [added]
     }
 }

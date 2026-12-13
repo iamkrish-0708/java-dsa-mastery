@@ -45,12 +45,12 @@ public class LC66_PlusOne {
         LC66_PlusOne solver = new LC66_PlusOne();
 
         int[] test1 = {1, 2, 3};
-        System.out.println("Test 1 [1,2,3]: " + Arrays.toString(solver.plusOne(test1))); // [1, 2, 4]
+        System.out.println("Test 1 [1,2,3]: " + Arrays.toString(solver.plusOne(test1)) + " (Expected: [1, 2, 4])"); // [added]
 
         int[] test2 = {8, 9, 9};
-        System.out.println("Test 2 [8,9,9]: " + Arrays.toString(solver.plusOne(test2))); // [9, 0, 0]
+        System.out.println("Test 2 [8,9,9]: " + Arrays.toString(solver.plusOne(test2)) + " (Expected: [9, 0, 0])"); // [added]
 
         int[] test3 = {9, 9, 9};
-        System.out.println("Test 3 [9,9,9]: " + Arrays.toString(solver.plusOne(test3))); // [1, 0, 0, 0]
+        System.out.println("Test 3 [9,9,9]: " + Arrays.toString(solver.plusOne(test3)) + " (Expected: [1, 0, 0, 0])"); // [added]
     }
 }

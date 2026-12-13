@@ -56,5 +56,6 @@ public class LC237_DeleteNodeInALinkedList {
             System.out.print(curr.val + (curr.next != null ? " -> " : " -> null\n"));
             curr = curr.next;
         }
+        System.out.println("Expected: 1 -> 3 -> 4 -> null"); // [added]
     }
 }

@@ -4,6 +4,7 @@ import jdk.swing.interop.SwingInterOpUtils;
 
 public class LinkedListBasics_1 {
 
+    //Node structure
     static class Node{
         int data;
         Node next;
@@ -15,6 +16,7 @@ public class LinkedListBasics_1 {
         }
     }
 
+    //Data members
     private Node head;
     private Node tail;
     private int size;

@@ -61,10 +61,6 @@ public class Circular_SinglyLL {
     }
 
     public void insertAtPosition(int pos,int data){
-        if(isEmpty()){
-            System.out.println("\nList is empty.");
-            return;
-        }
         if(pos < 1 || pos > size + 1){
             System.out.println("\nInvalid position!");
             return;

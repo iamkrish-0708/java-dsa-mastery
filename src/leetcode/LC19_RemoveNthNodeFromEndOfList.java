@@ -57,7 +57,25 @@ public class LC19_RemoveNthNodeFromEndOfList {
         return head;
     }
 
-    // Approach 2: One-Pass Two Pointers with Dummy Node (0 ms Beats 100%)
+    // Approach 2: One-Pass Two Pointers Without Dummy Node (Krish's Single-Pass Solve - 0 ms Beats 100%)
+    public ListNode removeNthFromEndSinglePassNoDummy(ListNode head, int n) {
+        ListNode fast = head;
+        for (int i = 1; i <= n; i++) {
+            fast = fast.next;
+        }
+        if (fast == null) {
+            return head.next;
+        }
+        ListNode slow = head;
+        while (fast.next != null) {
+            fast = fast.next;
+            slow = slow.next;
+        }
+        slow.next = slow.next.next;
+        return head;
+    }
+
+    // Approach 3: One-Pass Two Pointers with Dummy Node (0 ms Beats 100%)
     public ListNode removeNthFromEndOnePass(ListNode head, int n) {
         ListNode dummy = new ListNode(0, head);
         ListNode slow = dummy;
@@ -92,5 +110,10 @@ public class LC19_RemoveNthNodeFromEndOfList {
         // Test 2: [1], n = 1 -> null
         ListNode h2 = new ListNode(1);
         System.out.println("Test 2 (single node): " + solver.removeNthFromEnd(h2, 1) + " (Expected: null)");
+
+        // Test 3: Single-pass without dummy
+        ListNode h3 = new ListNode(1, new ListNode(2, new ListNode(3, new ListNode(4, new ListNode(5)))));
+        System.out.print("Test 3 (1-pass no dummy): ");
+        printList(solver.removeNthFromEndSinglePassNoDummy(h3, 2));
     }
 }

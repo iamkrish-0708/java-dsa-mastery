@@ -40,6 +40,20 @@ public class LC206_ReverseLinkedList {
         return head;
     }
 
+    // Approach 2: Lecture Iterative Reversal (looping on currNode != null handles empty & tail inside loop)
+    public ListNode reverseListLecture(ListNode head) {
+        ListNode prevNode = null;
+        ListNode currNode = head;
+        while (currNode != null) {
+            ListNode nextNode = currNode.next;
+            currNode.next = prevNode;
+            prevNode = currNode;
+            currNode = nextNode;
+        }
+        head = prevNode;
+        return head;
+    }
+
     private static String listToString(ListNode head) {
         StringBuilder sb = new StringBuilder("[");
         while (head != null) {
@@ -60,5 +74,8 @@ public class LC206_ReverseLinkedList {
         System.out.println("Test 2: " + listToString(solver.reverseList(h2)) + " (Expected: [2, 1])");
 
         System.out.println("Test 3 (empty): " + listToString(solver.reverseList(null)) + " (Expected: [])");
+
+        ListNode h3 = new ListNode(1, new ListNode(2, new ListNode(3)));
+        System.out.println("Lecture Test: " + listToString(solver.reverseListLecture(h3)) + " (Expected: [3, 2, 1])");
     }
 }

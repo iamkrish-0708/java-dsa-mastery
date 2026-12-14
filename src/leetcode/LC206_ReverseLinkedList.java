@@ -54,6 +54,22 @@ public class LC206_ReverseLinkedList {
         return head;
     }
 
+    // Approach 3: Recursive Reversal (Krish's Independent Pre-Lecture Solve - 0 ms)
+    static ListNode recursiveSolver(ListNode prev, ListNode curr) {
+        if (curr == null) {
+            return prev;
+        }
+        ListNode nextNode = curr.next;
+        curr.next = prev;
+        prev = curr;
+        curr = nextNode;
+        return recursiveSolver(prev, curr);
+    }
+
+    public ListNode reverseListRecursive(ListNode head) {
+        return recursiveSolver(null, head);
+    }
+
     private static String listToString(ListNode head) {
         StringBuilder sb = new StringBuilder("[");
         while (head != null) {
@@ -77,5 +93,8 @@ public class LC206_ReverseLinkedList {
 
         ListNode h3 = new ListNode(1, new ListNode(2, new ListNode(3)));
         System.out.println("Lecture Test: " + listToString(solver.reverseListLecture(h3)) + " (Expected: [3, 2, 1])");
+
+        ListNode h4 = new ListNode(1, new ListNode(2, new ListNode(3, new ListNode(4))));
+        System.out.println("Recursive Test: " + listToString(solver.reverseListRecursive(h4)) + " (Expected: [4, 3, 2, 1])");
     }
 }

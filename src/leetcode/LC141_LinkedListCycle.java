@@ -1,5 +1,8 @@
 package leetcode;
 
+import java.util.HashSet;
+import java.util.Set;
+
 // LeetCode #141 - Linked List Cycle
 // Difficulty: Easy (Blind 75 / Top Interview 150)
 // Problem: Given head, the head of a linked list, determine if the linked list has a cycle in it.
@@ -48,6 +51,20 @@ public class LC141_LinkedListCycle {
         return false;
     }
 
+    // Approach 2: Brute Force using HashSet<ListNode> (Krish's Accepted Solve - 6 ms)
+    public boolean hasCycleBruteForce(ListNode head) {
+        Set<ListNode> seen = new HashSet<>();
+        ListNode temp = head;
+        while (temp != null) {
+            if (seen.add(temp)) {
+                temp = temp.next;
+            } else {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static void main(String[] args) {
         LC141_LinkedListCycle solver = new LC141_LinkedListCycle();
 
@@ -61,10 +78,12 @@ public class LC141_LinkedListCycle {
         a3.next = a4;
         a4.next = a2;
         System.out.println("Test 1 (Cycle): " + solver.hasCycle(a1) + " (Expected: true)");
+        System.out.println("Test 1 BruteForce (Cycle): " + solver.hasCycleBruteForce(a1) + " (Expected: true)");
 
         // Test 2: Acyclic [1 -> 2 -> null] -> false
         ListNode b1 = new ListNode(1);
         b1.next = new ListNode(2);
         System.out.println("Test 2 (No Cycle): " + solver.hasCycle(b1) + " (Expected: false)");
+        System.out.println("Test 2 BruteForce (No Cycle): " + solver.hasCycleBruteForce(b1) + " (Expected: false)");
     }
 }

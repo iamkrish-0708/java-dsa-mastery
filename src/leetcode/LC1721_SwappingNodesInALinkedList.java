@@ -7,7 +7,7 @@ package leetcode;
 //          kth node from the end (the list is 1-indexed).
 //
 // =================================================================================================
-// 💡 TECHNIQUE: K-TH FROM START + K-TH FROM END TWO-POINTER GAP (KRISH'S SOLVE - 2 ms)
+// 💡 TECHNIQUE: K-TH FROM START + K-TH FROM END TWO-POINTER GAP (KRISH'S SOLVE - 1 ms ⚡)
 // =================================================================================================
 // - Mechanics:
 //     1. Advance `front` by `k - 1` steps from `head` so it lands on the kth node from start.
@@ -32,8 +32,26 @@ public class LC1721_SwappingNodesInALinkedList {
         ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
 
-    // Krish's Accepted Solve (2 ms)
+    // Approach 1: 1-Pass Two-Pointer Gap using fast = front.next (Krish's Accepted Solve - 1 ms)
     public ListNode swapNodes(ListNode head, int k) {
+        ListNode front = head;
+        for (int i = 1; i <= k - 1; i++) {
+            front = front.next;
+        }
+        ListNode fast = front.next;
+        ListNode back = head;
+        while (fast != null) {
+            fast = fast.next;
+            back = back.next;
+        }
+        int t = front.val;
+        front.val = back.val;
+        back.val = t;
+        return head;
+    }
+
+    // Approach 2: Separate k-step fast loop (Krish's Initial Accepted Solve - 2 ms)
+    public ListNode swapNodesInitial(ListNode head, int k) {
         ListNode front = head;
         for (int i = 1; i <= k - 1; i++) {
             front = front.next;

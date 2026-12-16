@@ -41,7 +41,7 @@ This is my personal practice ground and learning archive. It is structured to he
 | :--- | :---: |
 | **LeetCode Solutions (`src/leetcode/LC*.java`)** | 162 |
 | **Markdown Revision Notes (`*.md`)** | 35 |
-| **Top-Level Packages (`src/*/`)** | 14 |
+| **Top-Level Packages (`src/*/`)** | 15 |
 | **LeetCode Index** | [`src/leetcode/INDEX.md`](./src/leetcode/INDEX.md) |
 <!-- COUNTS_END -->
 
@@ -68,6 +68,7 @@ src/
 ├── revision/             # 12-Session spaced-repetition Master DSA Revision Plan & session stubs
 ├── arrays/               # Array-focused problem solving
 ├── testutil/             # Lightweight check helper (TestUtil) and 20-problem runner (RunAllChecks)
+├── gfg/                  # GeeksforGeeks problem solutions (Linked List, Recursion, Sorting)
 └── leetcode/             # Standalone LeetCode solutions with approach breakdowns
     ├── INDEX.md          # Auto-generated index of all LeetCode solutions
     └── notes/            # Detailed LeetCode problem notes

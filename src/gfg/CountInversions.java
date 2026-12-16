@@ -1,4 +1,4 @@
-package recursion;
+package gfg;
 
 import java.util.Arrays;
 

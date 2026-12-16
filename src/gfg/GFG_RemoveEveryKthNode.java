@@ -1,4 +1,4 @@
-package linkedlist;
+package gfg;
 
 // GeeksforGeeks - Remove every k'th node
 // Difficulty: Easy

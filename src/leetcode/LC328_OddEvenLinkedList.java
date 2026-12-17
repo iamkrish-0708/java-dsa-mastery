@@ -7,7 +7,7 @@ package leetcode;
 //          The first node is considered odd, and the second node is even, and so on (1-indexed).
 //
 // =================================================================================================
-// 💡 TECHNIQUE: TWO-PASS NEW-NODE COPY VIA POSITION PARITY (KRISH'S SOLVE - 1 ms ⚡)
+// 💡 TECHNIQUE: IN-PLACE ODD/EVEN CHAINING — O(1) SPACE (KRISH'S OPTIMAL SOLVE) & 2-PASS COPY (1 ms)
 // =================================================================================================
 // - Key Learning (Mutation vs. Copying):
 //     - Reusing original `ListNode` objects (`tempNew.next = tempOld`) while still needing Pass 2
@@ -16,8 +16,8 @@ package leetcode;
 //       Pass 2 (even positions) and guarantees a clean null-terminated output list.
 //
 // Complexity:
-//   - Time Complexity: O(N) — Two linear passes.
-//   - Space Complexity: O(N) — Allocates new ListNode copies for the reordered list.
+//   - Approach 1 (In-Place Odd/Even Chaining): Time O(N), Space O(1) Auxiliary Space.
+//   - Approach 2 (Two-Pass New-Node Copy): Time O(N), Space O(N).
 // =================================================================================================
 
 public class LC328_OddEvenLinkedList {
@@ -30,8 +30,30 @@ public class LC328_OddEvenLinkedList {
         ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
 
-    // Approach 1: Two-Pass New-Node Copy Brute Force (Krish's Accepted Solve - 1 ms)
+    // Approach 1: Optimal In-Place O(1) Space Odd/Even Tail Chaining (Krish's Accepted Solve)
     public ListNode oddEvenList(ListNode head) {
+        // node count less or equal to 2
+        if (head == null || head.next == null || head.next.next == null) {
+            return head;
+        }
+        // node count greater or equal to 3
+        ListNode oddHead = head;
+        ListNode oddTail = head;
+        ListNode evenHead = head.next;
+        ListNode evenTail = head.next;
+        while (evenTail != null && evenTail.next != null) {
+            oddTail.next = evenTail.next;
+            oddTail = evenTail.next;
+
+            evenTail.next = oddTail.next;
+            evenTail = oddTail.next;
+        }
+        oddTail.next = evenHead;
+        return oddHead;
+    }
+
+    // Approach 2: Two-Pass New-Node Copy Brute Force (Krish's Initial Accepted Solve - 1 ms)
+    public ListNode oddEvenListBruteForce(ListNode head) {
         ListNode dummy = new ListNode(0, head);
         ListNode tempNew = dummy;
         ListNode tempOld = head;

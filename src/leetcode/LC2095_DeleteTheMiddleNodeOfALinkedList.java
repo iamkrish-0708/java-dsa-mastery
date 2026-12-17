@@ -7,7 +7,7 @@ package leetcode;
 //          floor(n / 2)th node from the start using 0-based indexing.
 //
 // =================================================================================================
-// 💡 TECHNIQUE: SINGLE-PASS SLOW/FAST WITH PREV TRACKING (KRISH'S SOLVE - 4 ms)
+// 💡 TECHNIQUE: SINGLE-PASS SLOW/FAST — PREV TRACKING (4 ms) & FAST HEAD-START (3 ms ⚡)
 // =================================================================================================
 // - Mechanics:
 //     1. Single-node guard: if (head.next == null) return null;
@@ -30,8 +30,23 @@ public class LC2095_DeleteTheMiddleNodeOfALinkedList {
         ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
 
-    // Krish's Single-Pass Accepted Solve (4 ms)
+    // Approach 1: Fast Head-Start (fast = head.next.next) — No prev variable needed (Krish's 3 ms Solve)
     public ListNode deleteMiddle(ListNode head) {
+        if (head == null || head.next == null) {
+            return null;
+        }
+        ListNode slow = head;
+        ListNode fast = head.next.next;
+        while (fast != null && fast.next != null) {
+            fast = fast.next.next;
+            slow = slow.next;
+        }
+        slow.next = slow.next.next;
+        return head;
+    }
+
+    // Approach 2: Single-Pass Slow/Fast with prev Tracking (Krish's Initial Accepted Solve - 4 ms)
+    public ListNode deleteMiddleWithPrev(ListNode head) {
         if (head.next == null) {
             return null;
         }

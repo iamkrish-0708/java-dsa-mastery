@@ -9,7 +9,7 @@ SRC_DIR = ROOT / "src"
 LEETCODE_DIR = SRC_DIR / "leetcode"
 LC_INDEX_PATH = LEETCODE_DIR / "INDEX.md"
 GFG_DIR = SRC_DIR / "gfg"
-GFG_INDEX_PATH = GFG_DIR / "INDEX.md"
+GFG_INDEX_PATH = GFG_DIR / "00_INDEX.md"
 README_PATH = ROOT / "README.md"
 
 FILENAME_RE = re.compile(r"^LC(\d+)_(.+)\.java$")
@@ -123,7 +123,7 @@ def main() -> None:
             f"| **Markdown Revision Notes (`*.md`)** | {notes_count} |",
             f"| **Top-Level Packages (`src/*/`)** | {pkgs_count} |",
             "| **LeetCode Index** | [`src/leetcode/INDEX.md`](./src/leetcode/INDEX.md) |",
-            "| **GeeksforGeeks Index** | [`src/gfg/INDEX.md`](./src/gfg/INDEX.md) |",
+            "| **GeeksforGeeks Index** | [`src/gfg/00_INDEX.md`](./src/gfg/00_INDEX.md) |",
             "<!-- COUNTS_END -->",
         ])
         updated = re.sub(r"<!-- COUNTS_START -->.*?<!-- COUNTS_END -->", table, readme, flags=re.DOTALL)

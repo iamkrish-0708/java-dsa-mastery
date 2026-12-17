@@ -44,7 +44,7 @@ This is my personal practice ground and learning archive. It is structured to he
 | **Markdown Revision Notes (`*.md`)** | 36 |
 | **Top-Level Packages (`src/*/`)** | 15 |
 | **LeetCode Index** | [`src/leetcode/INDEX.md`](./src/leetcode/INDEX.md) |
-| **GeeksforGeeks Index** | [`src/gfg/INDEX.md`](./src/gfg/INDEX.md) |
+| **GeeksforGeeks Index** | [`src/gfg/00_INDEX.md`](./src/gfg/00_INDEX.md) |
 <!-- COUNTS_END -->
 
 ---

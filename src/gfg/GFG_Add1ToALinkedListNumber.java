@@ -7,7 +7,7 @@ package gfg;
 //          node numbers together and return the head of the modified linked list.
 //
 // =================================================================================================
-// 💡 TECHNIQUE: TAIL-BACKWARD CARRY PROPAGATION (KRISH'S INDEPENDENT PRE-LECTURE SOLVE)
+// 💡 TECHNIQUE: REVERSE -> CARRY -> REVERSE O(N) O(1) (KRISH'S OPTIMAL SOLVE) & PRE-LECTURE SOLVE
 // =================================================================================================
 // - Mechanics:
 //     1. Walk `temp` to the tail node. If `temp.data != 9`, increment and return immediately.
@@ -17,8 +17,8 @@ package gfg;
 //     3. Increment the non-9 node where the loop stops and return `head`.
 //
 // Complexity:
-//   - Time Complexity: O(N) best/average, O(N^2) worst case (all 9's due to predecessor rescan).
-//   - Space Complexity: O(1) Auxiliary Space (no reversal or recursion stack).
+//   - Approach 1 (Reverse -> Carry -> Reverse): Time O(N), Space O(1) Auxiliary Space.
+//   - Approach 2 (Tail-Backward Rescan): Time O(N) avg / O(N^2) worst (all 9's), Space O(1).
 // =================================================================================================
 
 public class GFG_Add1ToALinkedListNumber {
@@ -33,8 +33,38 @@ public class GFG_Add1ToALinkedListNumber {
         }
     }
 
-    // Approach 1: Tail-Backward Carry Propagation (Krish's Independent Pre-Lecture Solve)
+    static Node reverse(Node head) {
+        Node prev = null;
+        Node curr = head;
+        while (curr != null) {
+            Node forward = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = forward;
+        }
+        return prev;
+    }
+
+    // Approach 1: Optimal O(N) Time, O(1) Space — Reverse -> Add Carry -> Reverse (Krish's Accepted Solve)
     public Node addOne(Node head) {
+        head = reverse(head);
+        Node curr = head;
+        int carry = 1;
+        while (curr != null && carry > 0) {
+            int sum = curr.data + carry;
+            curr.data = sum % 10;
+            carry = sum / 10;
+            if (curr.next == null && carry > 0) {
+                curr.next = new Node(carry);
+                break;
+            }
+            curr = curr.next;
+        }
+        return reverse(head);
+    }
+
+    // Approach 2: Tail-Backward Carry Propagation (Krish's Independent Pre-Lecture Solve)
+    public Node addOneTailRescan(Node head) {
         Node temp = head;
         while (temp.next != null) {
             temp = temp.next;

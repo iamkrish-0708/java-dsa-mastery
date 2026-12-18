@@ -7,7 +7,7 @@ package leetcode;
 //          Add the two numbers and return the sum as a linked list.
 //
 // =================================================================================================
-// 💡 TECHNIQUE: DIGIT-BY-DIGIT CARRY PROPAGATION WITH DUMMY NODE (KRISH'S 1ST-TRY SOLVE - 3 ms)
+// 💡 TECHNIQUE: SINGLE-LOOP CARRY PROPAGATION (3 ms) & INITIAL 3-LOOP 1ST-TRY SOLVE (3 ms)
 // =================================================================================================
 // - Mechanics:
 //     1. Use `dummy = new ListNode(0, null)` and `temp = dummy` to build the result list.
@@ -31,8 +31,30 @@ public class LC2_AddTwoNumbers {
         ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
 
-    // Krish's First-Try Accepted Solve (3 ms)
+    // Approach 1: Unified Single-Loop Carry Propagation (Krish's Accepted Solve - 3 ms)
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+        ListNode dummy = new ListNode(0, null);
+        ListNode temp = dummy;
+        int carry = 0;
+        while (l2 != null || l1 != null || carry != 0) {
+            int v1 = (l1 != null) ? l1.val : 0;
+            int v2 = (l2 != null) ? l2.val : 0;
+            int sum = v1 + v2 + carry;
+            temp.next = new ListNode(sum % 10);
+            temp = temp.next;
+            carry = sum / 10;
+            if (l1 != null) {
+                l1 = l1.next;
+            }
+            if (l2 != null) {
+                l2 = l2.next;
+            }
+        }
+        return dummy.next;
+    }
+
+    // Approach 2: Initial Three-Loop Carry Propagation (Krish's 1st-Try Accepted Solve - 3 ms)
+    public ListNode addTwoNumbersThreeLoops(ListNode l1, ListNode l2) {
         ListNode dummy = new ListNode(0, null);
         ListNode temp = dummy;
         int carry = 0;

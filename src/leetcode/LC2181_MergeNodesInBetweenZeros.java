@@ -9,7 +9,7 @@ package leetcode;
 //          contain any 0's. Return the head of the modified linked list.
 //
 // =================================================================================================
-// 💡 TECHNIQUE: DO-WHILE SEGMENT SUMMATION WITH DUMMY NODE (KRISH'S INDEPENDENT SOLVE - 8 ms)
+// 💡 TECHNIQUE: IN-PLACE READ/WRITE POINTERS — O(1) SPACE (KRISH'S OPTIMAL SOLVE) & DO-WHILE COPY (8 ms)
 // =================================================================================================
 // - Mechanics:
 //     1. Start `temp = head` (guaranteed to be 0) and loop `while (temp.next != null)`.
@@ -19,8 +19,8 @@ package leetcode;
 //     4. When `temp` reaches the final trailing 0, `temp.next == null` terminates the outer loop.
 //
 // Complexity:
-//   - Time Complexity: O(N) — Single pass through the linked list.
-//   - Space Complexity: O(K) for K output nodes (or O(1) if reusing existing 0/segment nodes).
+//   - Approach 1 (In-Place Read/Write): Time O(N), Space O(1) Auxiliary Space.
+//   - Approach 2 (Do-While New-Node Copy): Time O(N), Space O(K) Output Space.
 // =================================================================================================
 
 public class LC2181_MergeNodesInBetweenZeros {
@@ -33,8 +33,26 @@ public class LC2181_MergeNodesInBetweenZeros {
         ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
 
-    // Approach 1: Do-While Segment Summation (Krish's Independent Accepted Solve - 8 ms)
+    // Approach 1: Optimal In-Place O(1) Space Read/Write Pointers (Krish's Lecture 89 Solve)
     public ListNode mergeNodes(ListNode head) {
+        ListNode write = head;
+        ListNode read = head.next;
+        while (read != null) {
+            int sum = 0;
+            while (read.val != 0) {
+                sum += read.val;
+                read = read.next;
+            }
+            write.val = sum;
+            write.next = read.next;
+            read = read.next;
+            write = write.next;
+        }
+        return head;
+    }
+
+    // Approach 2: Do-While Segment Summation (Krish's Independent Pre-Lecture Solve - 8 ms)
+    public ListNode mergeNodesNewList(ListNode head) {
         ListNode dummy = new ListNode(0, head);
         ListNode tempH = dummy;
         ListNode temp = head;

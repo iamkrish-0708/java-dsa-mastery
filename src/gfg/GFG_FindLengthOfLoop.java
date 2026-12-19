@@ -9,7 +9,7 @@ import java.util.Set;
 //          is present, return the number of nodes in the loop, otherwise return 0.
 //
 // =================================================================================================
-// 💡 TECHNIQUE: HASHSET<NODE> ENTRY DETECTION + DO-WHILE CYCLE COUNT (KRISH'S SOLVE)
+// 💡 TECHNIQUE: FLOYD'S CYCLE + DO-WHILE COUNT O(1) SPACE & HASHSET<NODE> (KRISH'S SOLVES)
 // =================================================================================================
 // - Mechanics:
 //     1. Traverse with `Set<Node> seen` (node references, NOT data values).
@@ -18,8 +18,8 @@ import java.util.Set;
 //     (Note: Can also be done in O(1) space by calling `sizeOfLoop(slow)` when Floyd's slow == fast.)
 //
 // Complexity:
-//   - Time Complexity: O(N) — Linear traversal.
-//   - Space Complexity: O(N) — HashSet storing visited node references.
+//   - Approach 1 (Floyd's Slow/Fast): Time O(N), Space O(1) Auxiliary Space.
+//   - Approach 2 (HashSet<Node>): Time O(N), Space O(N).
 // =================================================================================================
 
 public class GFG_FindLengthOfLoop {
@@ -44,7 +44,22 @@ public class GFG_FindLengthOfLoop {
         return size;
     }
 
+    // Approach 1: Optimal O(1) Space Floyd's Slow/Fast + sizeOfLoop (Krish's Accepted Solve)
     public int lengthOfLoop(Node head) {
+        Node fast = head;
+        Node slow = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if (slow == fast) {
+                return sizeOfLoop(slow);
+            }
+        }
+        return 0;
+    }
+
+    // Approach 2: Brute Force HashSet<Node> + sizeOfLoop (Krish's Initial Accepted Solve)
+    public int lengthOfLoopHashSet(Node head) {
         Set<Node> seen = new HashSet<>();
         Node temp = head;
         while (temp != null) {

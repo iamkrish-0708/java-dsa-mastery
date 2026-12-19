@@ -39,9 +39,9 @@ This is my personal practice ground and learning archive. It is structured to he
 <!-- COUNTS_START -->
 | Metric | Count |
 | :--- | :---: |
-| **LeetCode Solutions (`src/leetcode/LC*.java`)** | 167 |
+| **LeetCode Solutions (`src/leetcode/LC*.java`)** | 168 |
 | **GeeksforGeeks Solutions (`src/gfg/*.java`)** | 11 |
-| **Markdown Revision Notes (`*.md`)** | 36 |
+| **Markdown Revision Notes (`*.md`)** | 37 |
 | **Top-Level Packages (`src/*/`)** | 15 |
 | **LeetCode Index** | [`src/leetcode/INDEX.md`](./src/leetcode/INDEX.md) |
 | **GeeksforGeeks Index** | [`src/gfg/00_INDEX.md`](./src/gfg/00_INDEX.md) |

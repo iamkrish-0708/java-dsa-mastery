@@ -5,7 +5,7 @@ package leetcode;
 // Problem: Given the head of a linked list, rotate the list to the right by k places.
 //
 // =================================================================================================
-// 💡 TECHNIQUE: O(N) SPLIT & REATTACH AT (SIZE - K % SIZE) & BRUTE FORCE (1 ms)
+// 💡 TECHNIQUE: CIRCULAR-CUT (0 ms ⚡) / SPLIT & REATTACH (1 ms) / BRUTE FORCE (1 ms)
 // =================================================================================================
 // - Mechanics:
 //     1. Guard `head == null || head.next == null`.
@@ -38,8 +38,34 @@ public class LC61_RotateList {
         return size;
     }
 
-    // Approach 1: Optimal O(N) Split & Reattach (Krish's Independent Pre-Lecture Solve - 1 ms)
+    // Approach 1: Circular List -> Cut at newTail (Krish's Lecture 92 Solve - 0 ms Beats 100%)
     public ListNode rotateRight(ListNode head, int k) {
+        if (head == null || head.next == null) {
+            return head;
+        }
+        int size = getSize(head);
+        int rotations = k % size;
+        if (rotations == 0) {
+            return head;
+        }
+        ListNode temp = head;
+        while (temp.next != null) {
+            temp = temp.next;
+        }
+        temp.next = head;
+
+        ListNode newTail = head;
+        for (int i = 1; i <= size - rotations - 1; i++) {
+            newTail = newTail.next;
+        }
+        ListNode newHead = newTail.next;
+        newTail.next = null;
+
+        return newHead;
+    }
+
+    // Approach 2: Optimal O(N) Split & Reattach (Krish's Pre-Lecture Solve - 1 ms)
+    public ListNode rotateRightSplit(ListNode head, int k) {
         if (head == null || head.next == null) {
             return head;
         }
@@ -64,7 +90,7 @@ public class LC61_RotateList {
         return newHead;
     }
 
-    // Approach 2: Step-by-Step Tail-to-Head Rotation (Krish's Initial Brute Force - 1 ms)
+    // Approach 3: Step-by-Step Tail-to-Head Rotation (Krish's Initial Brute Force - 1 ms)
     public ListNode rotateRightBruteForce(ListNode head, int k) {
         if (head == null || head.next == null) {
             return head;

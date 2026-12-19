@@ -5,7 +5,7 @@ package leetcode;
 // Problem: Given the head of a linked list, rotate the list to the right by k places.
 //
 // =================================================================================================
-// 💡 TECHNIQUE: STEP-BY-STEP TAIL-TO-HEAD ROTATION (KRISH'S INDEPENDENT BRUTE FORCE - 1 ms)
+// 💡 TECHNIQUE: O(N) SPLIT & REATTACH AT (SIZE - K % SIZE) & BRUTE FORCE (1 ms)
 // =================================================================================================
 // - Mechanics:
 //     1. Guard `head == null || head.next == null`.
@@ -15,8 +15,8 @@ package leetcode;
 //        attach `curr.next = head`, break `prev.next = null`, and update `head = curr`.
 //
 // Complexity:
-//   - Time Complexity: O(N * (k % N)) — Worst case O(N^2) if k % N ~ N.
-//   - Space Complexity: O(1) Auxiliary Space.
+//   - Approach 1 (O(N) Split & Reattach): Time O(N), Space O(1) Auxiliary Space.
+//   - Approach 2 (Tail-to-Head Brute Force): Time O(N * (k % N)) / O(N^2) worst case, Space O(1).
 // =================================================================================================
 
 public class LC61_RotateList {
@@ -38,8 +38,34 @@ public class LC61_RotateList {
         return size;
     }
 
-    // Approach 1: Step-by-Step Tail-to-Head Rotation (Krish's Independent Accepted Solve - 1 ms)
+    // Approach 1: Optimal O(N) Split & Reattach (Krish's Independent Pre-Lecture Solve - 1 ms)
     public ListNode rotateRight(ListNode head, int k) {
+        if (head == null || head.next == null) {
+            return head;
+        }
+        int size = getSize(head);
+        int rotations = k % size;
+        if (rotations == 0) {
+            return head;
+        }
+        ListNode newTail = head;
+        for (int i = 1; i <= size - rotations - 1; i++) {
+            newTail = newTail.next;
+        }
+        ListNode newHead = newTail.next;
+        newTail.next = null;
+
+        ListNode oldTail = newHead;
+        while (oldTail.next != null) {
+            oldTail = oldTail.next;
+        }
+        oldTail.next = head;
+
+        return newHead;
+    }
+
+    // Approach 2: Step-by-Step Tail-to-Head Rotation (Krish's Initial Brute Force - 1 ms)
+    public ListNode rotateRightBruteForce(ListNode head, int k) {
         if (head == null || head.next == null) {
             return head;
         }

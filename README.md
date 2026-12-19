@@ -40,7 +40,7 @@ This is my personal practice ground and learning archive. It is structured to he
 | Metric | Count |
 | :--- | :---: |
 | **LeetCode Solutions (`src/leetcode/LC*.java`)** | 170 |
-| **GeeksforGeeks Solutions (`src/gfg/*.java`)** | 11 |
+| **GeeksforGeeks Solutions (`src/gfg/*.java`)** | 12 |
 | **Markdown Revision Notes (`*.md`)** | 37 |
 | **Top-Level Packages (`src/*/`)** | 15 |
 | **LeetCode Index** | [`src/leetcode/INDEX.md`](./src/leetcode/INDEX.md) |

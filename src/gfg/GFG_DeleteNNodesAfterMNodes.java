@@ -79,9 +79,9 @@ public class GFG_DeleteNNodesAfterMNodes {
         linkDelete(t1, 3, 2);
         System.out.println("Test 1 (m=2, n=3): " + listToString(t1) + " (Expected: [1, 2, 6, 7])");
 
-        // Test 2: [9, 1, 3, 5, 9, 4, 10, 1], m = 2, n = 1 -> [9, 1, 5, 9, 1]
+        // Test 2: [9, 1, 3, 5, 9, 4, 10, 1], m = 2, n = 1 -> [9, 1, 5, 9, 10, 1]
         Node t2 = buildList(new int[]{9, 1, 3, 5, 9, 4, 10, 1});
         linkDelete(t2, 1, 2);
-        System.out.println("Test 2 (m=2, n=1): " + listToString(t2) + " (Expected: [9, 1, 5, 9, 1])");
+        System.out.println("Test 2 (m=2, n=1): " + listToString(t2) + " (Expected: [9, 1, 5, 9, 10, 1])");
     }
 }

@@ -7,7 +7,7 @@ package leetcode;
 //          of the first two lists. Return the head of the merged linked list.
 //
 // =================================================================================================
-// 💡 TECHNIQUE: DUMMY NODE TWO-POINTER MERGE (KRISH'S ACCEPTED SOLVE)
+// 💡 TECHNIQUE: IN-PLACE SPLICING O(1) SPACE & NEW-NODE COPY (KRISH'S SOLVES)
 // =================================================================================================
 // - Mechanics:
 //     1. Initialize `dummy = new ListNode(0)` and `temp = dummy`.
@@ -16,8 +16,8 @@ package leetcode;
 //     3. Drain any remaining nodes from `list1` or `list2` and return `dummy.next`.
 //
 // Complexity:
-//   - Time Complexity: O(M + N) — Single pass through both lists.
-//   - Space Complexity: O(M + N) — Allocates new ListNode copies (can be O(1) by splicing nodes).
+//   - Approach 1 (In-Place Node Splice): Time O(M + N), Space O(1) Auxiliary Space.
+//   - Approach 2 (New-Node Copy Merge): Time O(M + N), Space O(M + N).
 // =================================================================================================
 
 public class LC21_MergeTwoSortedLists {
@@ -30,8 +30,37 @@ public class LC21_MergeTwoSortedLists {
         ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
 
-    // Approach 1: Two-Pointer New-Node Merge (Krish's Accepted Solve)
+    // Approach 1: Optimal O(1) Space In-Place Node Splice (Krish's Accepted Solve)
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode dummy = new ListNode(0);
+        ListNode temp = dummy;
+
+        while (list1 != null && list2 != null) {
+            if (list1.val <= list2.val) {
+                temp.next = list1;
+                temp = temp.next;
+                list1 = list1.next;
+            } else {
+                temp.next = list2;
+                temp = temp.next;
+                list2 = list2.next;
+            }
+        }
+        while (list1 != null) {
+            temp.next = list1;
+            temp = temp.next;
+            list1 = list1.next;
+        }
+        while (list2 != null) {
+            temp.next = list2;
+            temp = temp.next;
+            list2 = list2.next;
+        }
+        return dummy.next;
+    }
+
+    // Approach 2: New-Node Copy Merge (Krish's Initial Accepted Solve)
+    public ListNode mergeTwoListsNewNodes(ListNode list1, ListNode list2) {
         ListNode dummy = new ListNode(0);
         ListNode temp = dummy;
 

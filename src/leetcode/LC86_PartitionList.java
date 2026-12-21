@@ -7,7 +7,7 @@ package leetcode;
 //          You should preserve the original relative order of the nodes in each of the two partitions.
 //
 // =================================================================================================
-// 💡 TECHNIQUE: TWO-PASS NEW-NODE PARTITION (KRISH'S INDEPENDENT BRUTE FORCE)
+// 💡 TECHNIQUE: TWO DUMMY-HEAD BUCKETS IN-PLACE O(1) SPACE & 2-PASS COPY (KRISH'S SOLVES)
 // =================================================================================================
 // - Mechanics:
 //     1. Pass 1: Walk `head`, append `new ListNode(tempO.val)` for every node with `val < x`.
@@ -15,8 +15,8 @@ package leetcode;
 //     3. Return `dummy.next`. (Preserves relative order cleanly; can be O(1) space with 2 dummy buckets.)
 //
 // Complexity:
-//   - Time Complexity: O(N) — Two linear passes.
-//   - Space Complexity: O(N) — Allocates new ListNode copies.
+//   - Approach 1 (In-Place Dummy Buckets): Time O(N), Space O(1) Auxiliary Space.
+//   - Approach 2 (Two-Pass New-Node Copy): Time O(N), Space O(N).
 // =================================================================================================
 
 public class LC86_PartitionList {
@@ -29,8 +29,32 @@ public class LC86_PartitionList {
         ListNode(int val, ListNode next) { this.val = val; this.next = next; }
     }
 
-    // Approach 1: Two-Pass New-Node Partition (Krish's Accepted Solve)
+    // Approach 1: Optimal In-Place O(1) Space Two-Bucket Partition (Krish's Accepted Solve)
     public ListNode partition(ListNode head, int x) {
+        ListNode lessHead = new ListNode(-1);
+        ListNode lessTail = lessHead;
+        ListNode greatHead = new ListNode(-1);
+        ListNode greatTail = greatHead;
+
+        ListNode temp = head;
+        while (temp != null) {
+            if (temp.val < x) {
+                lessTail.next = temp;
+                lessTail = lessTail.next;
+            } else {
+                greatTail.next = temp;
+                greatTail = greatTail.next;
+            }
+            temp = temp.next;
+        }
+
+        greatTail.next = null;
+        lessTail.next = greatHead.next;
+        return lessHead.next;
+    }
+
+    // Approach 2: Two-Pass New-Node Partition (Krish's Initial Accepted Solve)
+    public ListNode partitionNewNodes(ListNode head, int x) {
         ListNode dummy = new ListNode(0);
         ListNode tempN = dummy;
         ListNode tempO = head;

@@ -7,7 +7,7 @@ package leetcode;
 //          nodes appear in a single-level, doubly linked list.
 //
 // =================================================================================================
-// 💡 TECHNIQUE: IN-PLACE CHILD SPLICE WITH NULL-NEXT GUARD (KRISH'S LECTURE 101 SOLVE)
+// 💡 TECHNIQUE: O(N) TIME, O(1) SPACE ITERATIVE IN-PLACE CHILD SPLICE (KRISH'S LECTURE 101 SOLVE)
 // =================================================================================================
 // - Mechanics:
 //     1. Walk `temp` from `head`; whenever `temp.child != null`:
@@ -15,12 +15,12 @@ package leetcode;
 //        - If `temp.next == null`, the child branch simply becomes the new tail.
 //        - Else save `p2 = temp.next`, walk to the end of `children`, and stitch
 //          `children.next = p2; p2.prev = children;`.
-//     (Note: Because `children` is spliced directly at `p1.next`, `temp = temp.next` naturally
-//      walks into `children` next—meaning the recursive `solve(head)` call isn't even needed!)
+//     2. Because `children` is spliced directly at `p1.next`, `temp = temp.next` naturally walks
+//        into `children` next—flattening arbitrary nesting levels in one iterative pass!
 //
 // Complexity:
-//   - Time Complexity: O(N) without the redundant `solve(head)` re-scan (each node visited <= 2x).
-//   - Space Complexity: O(1) Auxiliary Space (or O(depth) with recursion).
+//   - Time Complexity: O(N) — Each node is visited at most twice.
+//   - Space Complexity: O(1) Auxiliary Space — Pure in-place pointer rewiring.
 // =================================================================================================
 
 public class LC430_FlattenAMultilevelDoublyLinkedList {
@@ -56,7 +56,6 @@ public class LC430_FlattenAMultilevelDoublyLinkedList {
                     children.next = p2;
                     p2.prev = children;
                 }
-                solve(head);
             }
             temp = temp.next;
         }

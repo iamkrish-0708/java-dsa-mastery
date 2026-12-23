@@ -9,7 +9,7 @@ import java.util.HashMap;
 //          of the list.
 //
 // =================================================================================================
-// 💡 TECHNIQUE: HASHMAP<NODE, NODE> DEEP COPY (KRISH'S ACCEPTED SOLVE)
+// 💡 TECHNIQUE: O(1) SPACE NODE INTERLEAVING (LEC 104) & HASHMAP<NODE, NODE> (KRISH'S SOLVES)
 // =================================================================================================
 // - Mechanics:
 //     1. Pass 1: Clone each `oldList` node's value into a new `dummy` chain while recording
@@ -18,8 +18,8 @@ import java.util.HashMap;
 //        when `oldList.random != null` (else `null`).
 //
 // Complexity:
-//   - Time Complexity: O(N) — Two linear passes.
-//   - Space Complexity: O(N) — HashMap mapping original nodes to cloned nodes.
+//   - Approach 1 (Interleave -> Wire Random -> Detach): Time O(N), Space O(1) Auxiliary Space.
+//   - Approach 2 (HashMap<Node, Node>): Time O(N), Space O(N) — great interview-first solve.
 // =================================================================================================
 
 public class LC138_CopyListWithRandomPointer {
@@ -36,8 +36,45 @@ public class LC138_CopyListWithRandomPointer {
         }
     }
 
-    // Approach 1: HashMap<Node, Node> Mapping (Krish's Accepted Solve)
+    // Approach 1: Optimal O(1) Space Node Interleaving (Krish's Lecture 104 Solve)
     public Node copyRandomList(Node head) {
+        if (head == null) {
+            return null;
+        }
+        Node old = head;
+        // add clone nodes
+        while (old != null) {
+            Node clone = new Node(old.val);
+            clone.next = old.next;
+            old.next = clone;
+            old = clone.next;
+        }
+        // add random pointers
+        old = head;
+        while (old != null) {
+            if (old.random != null) {
+                Node clone = old.next;
+                clone.random = old.random.next; // imp formula
+            }
+            old = old.next.next;
+        }
+        // detach clone list
+        Node temp = head;
+        Node cloneList = head.next;
+        while (temp != null) {
+            Node oldNode = temp;
+            Node cloneNode = temp.next;
+            oldNode.next = cloneNode.next;
+            if (cloneNode.next != null) {
+                cloneNode.next = cloneNode.next.next;
+            }
+            temp = temp.next;
+        }
+        return cloneList;
+    }
+
+    // Approach 2: HashMap<Node, Node> Mapping (Krish's Independent Pre-Optimal Solve)
+    public Node copyRandomListHashMap(Node head) {
         HashMap<Node, Node> nodesMap = new HashMap<>();
         Node oldList = head;
         Node dummy = new Node(-1);

@@ -39,7 +39,7 @@ This is my personal practice ground and learning archive. It is structured to he
 <!-- COUNTS_START -->
 | Metric | Count |
 | :--- | :---: |
-| **LeetCode Solutions (`src/leetcode/LC*.java`)** | 184 |
+| **LeetCode Solutions (`src/leetcode/LC*.java`)** | 185 |
 | **GeeksforGeeks Solutions (`src/gfg/*.java`)** | 15 |
 | **Markdown Revision Notes (`*.md`)** | 38 |
 | **Top-Level Packages (`src/*/`)** | 15 |

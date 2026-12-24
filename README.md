@@ -66,8 +66,10 @@ src/
 ├── bitwise/              # Bitwise manipulation and binary logic
 ├── strings/              # String algorithms and sliding window drills
 ├── recursion/            # Recursion call stack traces, backtracking, Merge/Quick Sort, and notes
-├── linkedlist/           # Singly & Doubly Linked List implementations from scratch and notes
-├── stack/                # Stack implementations (Array, Linked List, ArrayDeque) and notes
+├── linkedlist/           # Singly & Doubly Linked List implementations from scratch
+│   └── notes/            # Linked List lecture & pattern revision notes
+├── stack/                # Stack implementations (Array, Linked List, ArrayDeque)
+│   └── notes/            # Stack lecture & revision notes
 ├── revision/             # 12-Session spaced-repetition Master DSA Revision Plan & session stubs
 ├── arrays/               # Array-focused problem solving
 ├── testutil/             # Lightweight check helper (TestUtil) and 20-problem runner (RunAllChecks)

@@ -60,12 +60,15 @@ src/
 │   ├── inheritance/      # Class hierarchies and method overriding
 │   └── polymorphism/     # Overloading and dynamic method dispatch
 ├── collections/          # Java Collections Framework (List, Set, Queue implementations)
+│   └── notes/            # JCF Part 1–3 revision notes
 ├── complexity/           # Big-O asymptotic analysis notes
 ├── sorting/              # Standard comparison-based sorting algorithms
 ├── binarysearch/         # Binary Search implementations and boundary patterns
+│   └── notes/            # Binary Search & BS-on-Answer pattern notes
 ├── bitwise/              # Bitwise manipulation and binary logic
 ├── strings/              # String algorithms and sliding window drills
-├── recursion/            # Recursion call stack traces, backtracking, Merge/Quick Sort, and notes
+├── recursion/            # Recursion call stack traces, backtracking, and sorting drills
+│   └── notes/            # Recursion & backtracking revision notes
 ├── linkedlist/           # Singly & Doubly Linked List implementations from scratch
 │   └── notes/            # Linked List lecture & pattern revision notes
 ├── stack/                # Stack implementations (Array, Linked List, ArrayDeque)

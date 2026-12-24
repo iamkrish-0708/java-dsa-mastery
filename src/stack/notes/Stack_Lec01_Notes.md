@@ -1,10 +1,24 @@
 # Stack — Lecture 105 Notes (Fundamentals, Array & Linked List Implementations)
 
-> **Core Principle:** **LIFO** (*Last-In, First-Out*) — the last element pushed onto the stack is always the first one popped off. All core operations (`push`, `pop`, `peek`, `isEmpty`, `size`) should run in **$\mathcal{O}(1)$ time**.
+> **What is a Stack?**
+> A **Stack** is a linear data structure that stores elements in a strict **LIFO** (*Last-In, First-Out*) order—the last element inserted is the first one removed. Unlike arrays or linked lists where you can access/modify any index, a stack restricts all insertions and deletions to **one end only**, called the **`top`**.
+> *(Real-world analogy: a stack of plates or books—you only place a new plate on top and take the top plate off.)*
 
 ---
 
-## 1. Core Stack Operations & Edge Cases
+## 1. Where Is a Stack Used? (Real-World & DSA Applications)
+
+1. **Function Call Stack & Recursion:** Every time a method calls another method (or itself), the JVM pushes a **stack frame** (parameters, local variables, return address) onto the call stack; when it returns, the frame pops. Too many nested calls without a base case cause **`StackOverflowError`**.
+2. **Undo / Redo Mechanisms:** Text editors, Photoshop, and IDEs push each action onto an Undo stack so `Ctrl+Z` pops the most recent edit.
+3. **Browser Back Navigation:** Visiting pages pushes URLs onto a history stack; clicking **Back** pops the current page to return to the previous one.
+4. **Syntax & Bracket Validation:** Compilers, linters, and JSON/HTML parsers use a stack to verify matching `()`, `{}`, `[]` and opening/closing tags (**LC 20**).
+5. **Expression Evaluation & Conversion:** Converting **Infix → Postfix/Prefix** and evaluating arithmetic expressions (`2 + 3 * 4`).
+6. **Graph/Tree Traversal & Backtracking:** Iterative **DFS** (Depth-First Search) and reversing sequences (strings, linked lists).
+7. **Monotonic Stack Pattern (Interview Favorite):** Finding **Next Greater / Next Smaller Element**, **Stock Span**, and **Largest Rectangle in Histogram** in $\mathcal{O}(N)$.
+
+---
+
+## 2. Core Stack Operations & Edge Cases
 
 | Operation | Behavior | Edge Case / Guard |
 | :--- | :--- | :--- |
@@ -16,7 +30,7 @@
 
 ---
 
-## 2. Modern Java Stack (`ArrayDeque` vs Legacy `Stack`)
+## 3. Modern Java Stack (`ArrayDeque` vs Legacy `Stack`)
 
 In Java interviews and production code, **prefer `Deque` + `ArrayDeque`** over the legacy `java.util.Stack` class:
 
@@ -35,7 +49,7 @@ stack.isEmpty();     // O(1)
 
 ---
 
-## 3. Implementation 1: Fixed-Size Array (`MyStack`)
+## 4. Implementation 1: Fixed-Size Array (`MyStack`)
 
 - Maintain `int[] arr`, `int capacity`, and `int top = -1`.
 - **`push(val)`:** If `top >= capacity - 1` → `"Stack Overflow !"`; else `arr[++top] = val;`.
@@ -48,7 +62,7 @@ stack.isEmpty();     // O(1)
 
 ---
 
-## 4. Implementation 2: Linked List (`StackLL`)
+## 5. Implementation 2: Linked List (`StackLL`)
 
 ### Tail-Based vs. Head-Based Design (Important!)
 | Design | `push()` | `pop()` | `peek()` | Notes |
@@ -64,7 +78,7 @@ stack.isEmpty();     // O(1)
 
 ---
 
-## 5. Complexity Summary
+## 6. Complexity Summary
 
 | Implementation | `push` | `pop` | `peek` | Space |
 | :--- | :---: | :---: | :---: | :---: |

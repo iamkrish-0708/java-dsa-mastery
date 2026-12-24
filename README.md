@@ -41,8 +41,8 @@ This is my personal practice ground and learning archive. It is structured to he
 | :--- | :---: |
 | **LeetCode Solutions (`src/leetcode/LC*.java`)** | 185 |
 | **GeeksforGeeks Solutions (`src/gfg/*.java`)** | 15 |
-| **Markdown Revision Notes (`*.md`)** | 38 |
-| **Top-Level Packages (`src/*/`)** | 15 |
+| **Markdown Revision Notes (`*.md`)** | 39 |
+| **Top-Level Packages (`src/*/`)** | 16 |
 | **LeetCode Index** | [`src/leetcode/INDEX.md`](./src/leetcode/INDEX.md) |
 | **GeeksforGeeks Index** | [`src/gfg/00_INDEX.md`](./src/gfg/00_INDEX.md) |
 <!-- COUNTS_END -->
@@ -67,6 +67,7 @@ src/
 ├── strings/              # String algorithms and sliding window drills
 ├── recursion/            # Recursion call stack traces, backtracking, Merge/Quick Sort, and notes
 ├── linkedlist/           # Singly & Doubly Linked List implementations from scratch and notes
+├── stack/                # Stack implementations (Array, Linked List, ArrayDeque) and notes
 ├── revision/             # 12-Session spaced-repetition Master DSA Revision Plan & session stubs
 ├── arrays/               # Array-focused problem solving
 ├── testutil/             # Lightweight check helper (TestUtil) and 20-problem runner (RunAllChecks)

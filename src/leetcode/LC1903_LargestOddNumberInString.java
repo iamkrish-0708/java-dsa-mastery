@@ -7,7 +7,7 @@ package leetcode;
 //          if no odd integer exists.
 //
 // =================================================================================================
-// 💡 TECHNIQUE: RIGHT-TO-LEFT ODD DIGIT SCAN (KRISH'S ACCEPTED SOLVE - 14 ms)
+// 💡 TECHNIQUE: RIGHT-TO-LEFT SUBSTRING SCAN (1 ms ⚡) & STRINGBUILDER SCAN (14 ms)
 // =================================================================================================
 // - Mechanics:
 //     1. Scan from the rightmost digit down to index 0.
@@ -21,8 +21,21 @@ package leetcode;
 
 public class LC1903_LargestOddNumberInString {
 
-    // Krish's Accepted Solve (14 ms)
+    // Approach 1: Clean Direct Substring Scan (Krish's Accepted Solve - 1 ms)
     public String largestOddNumber(String num) {
+        int index = num.length() - 1;
+        while (index >= 0) {
+            int n = num.charAt(index) - '0';
+            if ((n & 1) != 0) {
+                break;
+            }
+            index--;
+        }
+        return num.substring(0, index + 1);
+    }
+
+    // Approach 2: StringBuilder + Reverse Scan (Krish's Initial Accepted Solve - 14 ms)
+    public String largestOddNumberStringBuilder(String num) {
         StringBuilder sb = new StringBuilder();
         boolean flag = false;
         for (int i = num.length() - 1; i >= 0; i--) {

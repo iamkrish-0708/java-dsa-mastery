@@ -41,7 +41,7 @@ This is my personal practice ground and learning archive. It is structured to he
 | :--- | :---: |
 | **LeetCode Solutions (`src/leetcode/LC*.java`)** | 188 |
 | **GeeksforGeeks Solutions (`src/gfg/*.java`)** | 18 |
-| **Markdown Revision Notes (`*.md`)** | 39 |
+| **Markdown Revision Notes (`*.md`)** | 40 |
 | **Top-Level Packages (`src/*/`)** | 16 |
 | **LeetCode Index** | [`src/leetcode/INDEX.md`](./src/leetcode/INDEX.md) |
 | **GeeksforGeeks Index** | [`src/gfg/00_INDEX.md`](./src/gfg/00_INDEX.md) |

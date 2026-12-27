@@ -10,7 +10,7 @@ import java.util.Deque;
 //          to make the resulting string valid.
 //
 // =================================================================================================
-// 💡 TECHNIQUE: ARRAYDEQUE UNMATCHED PARENTHESIS COUNT (KRISH'S INDEPENDENT SOLVE)
+// 💡 TECHNIQUE: O(1) SPACE OPEN/CLOSE COUNTERS (0 ms ⚡) & ARRAYDEQUE STACK (KRISH'S SOLVES)
 // =================================================================================================
 // - Mechanics:
 //     1. Push `'('` onto `stack`.
@@ -19,14 +19,32 @@ import java.util.Deque;
 //     (Note: Since `stack` only stores `'('`, replacing it with `int open = 0` gives O(1) space!)
 //
 // Complexity:
-//   - Time Complexity: O(N) — Single pass through s.
-//   - Space Complexity: O(N) — Stack holds up to N '(' characters.
+//   - Approach 1 (O(1) Space Counters): Time O(N), Space O(1) Auxiliary Space.
+//   - Approach 2 (ArrayDeque Stack): Time O(N), Space O(N).
 // =================================================================================================
 
 public class LC921_MinimumAddToMakeParenthesesValid {
 
-    // Krish's Independent Pre-Lecture Solve
+    // Approach 1: Optimal O(1) Space Open/Close Counters (Krish's Accepted Solve - 0 ms Beats 100%)
     public int minAddToMakeValid(String s) {
+        int openings = 0;
+        int closings = 0;
+        for (char ch : s.toCharArray()) {
+            if (ch == '(') {
+                openings++;
+            } else if (ch == ')') {
+                if (openings == 0) {
+                    closings++;
+                } else {
+                    openings--;
+                }
+            }
+        }
+        return openings + closings;
+    }
+
+    // Approach 2: ArrayDeque Stack Simulation (Krish's Initial Independent Solve)
+    public int minAddToMakeValidStack(String s) {
         Deque<Character> stack = new ArrayDeque<>();
         int count = 0;
         for (char ch : s.toCharArray()) {

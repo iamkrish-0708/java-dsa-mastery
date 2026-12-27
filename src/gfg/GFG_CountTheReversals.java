@@ -10,7 +10,7 @@ import java.util.Deque;
 //          balanced expression. Return -1 if it cannot be balanced.
 //
 // =================================================================================================
-// 💡 TECHNIQUE: CANCEL VALID PAIRS + CEIL(OPEN/2) + CEIL(CLOSE/2) (KRISH'S LECTURE 111 SOLVE)
+// 💡 TECHNIQUE: O(1) SPACE OPEN/CLOSE COUNTERS & STACK CANCELLATION (KRISH'S SOLVES)
 // =================================================================================================
 // - Mechanics & Formula Insight:
 //     1. Odd length `(s.length() & 1) != 0` can never be balanced -> return -1 immediately.
@@ -22,14 +22,35 @@ import java.util.Deque;
 //          even and odd counts via integer floor division!
 //
 // Complexity:
-//   - Time Complexity: O(N) — Single pass to cancel + single pass to count remaining stack.
-//   - Space Complexity: O(N) — Stack holds unmatched brackets (can also be O(1) with counters).
+//   - Approach 1 (O(1) Space Counters): Time O(N), Space O(1) Auxiliary Space.
+//   - Approach 2 (ArrayDeque Stack): Time O(N), Space O(N).
 // =================================================================================================
 
 public class GFG_CountTheReversals {
 
-    // Krish's Accepted Solve
+    // Approach 1: Optimal O(1) Space Open/Close Counters (Krish's Accepted Solve)
     public int countMinReversals(String s) {
+        if ((s.length() & 1) != 0) {
+            return -1;
+        }
+        int open = 0;
+        int close = 0;
+        for (char ch : s.toCharArray()) {
+            if (ch == '}' && open > 0) {
+                open--;
+            } else {
+                if (ch == '{') {
+                    open++;
+                } else if (ch == '}') {
+                    close++;
+                }
+            }
+        }
+        return (((open + 1) / 2) + ((close + 1) / 2));
+    }
+
+    // Approach 2: ArrayDeque Stack Cancellation (Krish's Lecture 111 Solve)
+    public int countMinReversalsStack(String s) {
         if ((s.length() & 1) != 0) {
             return -1;
         }

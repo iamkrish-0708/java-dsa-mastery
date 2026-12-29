@@ -1,5 +1,7 @@
 package leetcode;
 
+import java.util.ArrayDeque;
+
 // LeetCode #1047 - Remove All Adjacent Duplicates In String
 // Difficulty: Easy
 // Problem: Given a string s, repeatedly remove adjacent duplicate characters
@@ -26,6 +28,25 @@ public class LC1047_RemoveAllAdjacentDuplicatesInString {
                 sb.append(ch); // top != ch → push
             }
         }
+        return sb.toString();
+    }
+
+    // Approach 2: ArrayDeque<Character> Stack (Krish's Lecture 113 Solve)
+    public String removeDuplicatesStack(String s) {
+        ArrayDeque<Character> st = new ArrayDeque<>();
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (!st.isEmpty() && st.peek() == ch) {
+                st.pop();
+            } else {
+                st.push(ch);
+            }
+        }
+        StringBuilder sb = new StringBuilder();
+        while (!st.isEmpty()) {
+            sb.append(st.pop());
+        }
+        sb = sb.reverse();
         return sb.toString();
     }
 

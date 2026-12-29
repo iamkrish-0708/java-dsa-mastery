@@ -41,6 +41,32 @@ public class LC71_SimplifyPath {
         return sb.toString();
     }
 
+    public String simplifyPathClean(String path) {
+        ArrayDeque<String> st = new ArrayDeque<>();
+
+        for (String name : path.split("/")) {
+            if (name.isEmpty() || name.equals(".")) {
+                continue;
+            } else if (name.equals("..")) {
+                if (!st.isEmpty()) {
+                    st.pop();
+                }
+            } else {
+                st.push(name);
+            }
+        }
+
+        if (st.isEmpty()) {
+            return "/";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        while (!st.isEmpty()) {
+            sb.append('/').append(st.pollLast());
+        }
+        return sb.toString();
+    }
+
     public static void main(String[] args) {
         LC71_SimplifyPath sol = new LC71_SimplifyPath();
         String[] tests = {
@@ -58,8 +84,9 @@ public class LC71_SimplifyPath {
             "/.../b/d"
         };
         for (int i = 0; i < tests.length; i++) {
-            String res = sol.simplifyPath(tests[i]);
-            System.out.println("Test " + (i + 1) + ": " + tests[i] + " -> " + res + " (Expected: " + expected[i] + ")");
+            String res1 = sol.simplifyPath(tests[i]);
+            String res2 = sol.simplifyPathClean(tests[i]);
+            System.out.println("Test " + (i + 1) + ": " + tests[i] + " -> " + res1 + " | clean: " + res2 + " (Expected: " + expected[i] + ")");
         }
     }
 }

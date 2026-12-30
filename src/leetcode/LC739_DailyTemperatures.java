@@ -18,7 +18,6 @@ public class LC739_DailyTemperatures {
                         ans[st.peek()] = i - st.peek();
                         st.pop();
                     } else {
-                        st.push(i);
                         break;
                     }
                 }

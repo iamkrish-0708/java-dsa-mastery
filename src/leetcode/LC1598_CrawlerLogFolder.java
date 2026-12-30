@@ -22,6 +22,24 @@ public class LC1598_CrawlerLogFolder {
         return st.size();
     }
 
+    public int minOperationsConstantSpace(String[] logs) {
+        int ans = 0;
+        for (String str : logs) {
+            if (str.equals("./")) {
+                continue;
+            } else if (str.equals("../")) {
+                if (ans != 0) {
+                    ans--;
+                } else {
+                    continue;
+                }
+            } else {
+                ans++;
+            }
+        }
+        return ans;
+    }
+
     public static void main(String[] args) {
         LC1598_CrawlerLogFolder sol = new LC1598_CrawlerLogFolder();
         String[][] tests = {
@@ -31,8 +49,9 @@ public class LC1598_CrawlerLogFolder {
         };
         int[] expected = {2, 3, 0};
         for (int i = 0; i < tests.length; i++) {
-            int res = sol.minOperations(tests[i]);
-            System.out.println("Test " + (i + 1) + ": " + res + " (Expected: " + expected[i] + ")");
+            int res1 = sol.minOperations(tests[i]);
+            int res2 = sol.minOperationsConstantSpace(tests[i]);
+            System.out.println("Test " + (i + 1) + ": " + res1 + " | O(1) space: " + res2 + " (Expected: " + expected[i] + ")");
         }
     }
 }

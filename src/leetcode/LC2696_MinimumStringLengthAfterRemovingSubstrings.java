@@ -26,7 +26,7 @@ public class LC2696_MinimumStringLengthAfterRemovingSubstrings {
             "ABCD",
             "CABD"
         };
-        int[] expected = {2, 5, 0, 2};
+        int[] expected = {2, 5, 0, 0};
         for (int i = 0; i < tests.length; i++) {
             int res = sol.minLength(tests[i]);
             System.out.println("Test " + (i + 1) + ": \"" + tests[i] + "\" -> " + res + " (Expected: " + expected[i] + ")");

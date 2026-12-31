@@ -9,19 +9,14 @@ public class LC1441_BuildAnArrayWithStackOperations {
         List<String> ans = new ArrayList<>();
         int prev = 0;
         for (int num : target) {
-            if ((num - prev) == 0 || (num - prev) == 1) {
+            int missingNumbers = num - prev - 1;
+            while (missingNumbers > 0) {
                 ans.add("Push");
-                prev = num;
-            } else {
-                int missingNumbers = num - prev - 1;
-                while (missingNumbers > 0) {
-                    ans.add("Push");
-                    ans.add("Pop");
-                    missingNumbers--;
-                }
-                ans.add("Push");
-                prev = num;
+                ans.add("Pop");
+                missingNumbers--;
             }
+            ans.add("Push");
+            prev = num;
         }
         return ans;
     }

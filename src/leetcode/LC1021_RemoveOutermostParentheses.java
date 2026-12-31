@@ -76,6 +76,26 @@ public class LC1021_RemoveOutermostParentheses {
         return ans.toString();
     }
 
+    public String removeOuterParenthesesDepth(String s) {
+        StringBuilder ans = new StringBuilder();
+        int depth = 0;
+        // skips outer parens in single pass
+        for (char ch : s.toCharArray()) {
+            if (ch == '(') {
+                if (depth > 0) {
+                    ans.append(ch);
+                }
+                depth++;
+            } else {
+                depth--;
+                if (depth > 0) {
+                    ans.append(ch);
+                }
+            }
+        }
+        return ans.toString();
+    }
+
     public static void main(String[] args) {
         LC1021_RemoveOutermostParentheses sol = new LC1021_RemoveOutermostParentheses();
         String[] tests = {
@@ -91,7 +111,8 @@ public class LC1021_RemoveOutermostParentheses {
         for (int i = 0; i < tests.length; i++) {
             String r1 = sol.removeOuterParentheses(tests[i]);
             String r2 = sol.removeOuterParenthesesStack(tests[i]);
-            System.out.println("Test " + (i + 1) + ": \"" + r1 + "\" | stack: \"" + r2 + "\" (Expected: \"" + expected[i] + "\")");
+            String r3 = sol.removeOuterParenthesesDepth(tests[i]);
+            System.out.println("Test " + (i + 1) + ": \"" + r1 + "\" | stack: \"" + r2 + "\" | depth: \"" + r3 + "\" (Expected: \"" + expected[i] + "\")");
         }
     }
 }

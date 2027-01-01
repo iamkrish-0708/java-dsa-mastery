@@ -29,26 +29,12 @@ public class LC1019_NextGreaterNodeInLinkedList {
         ArrayDeque<Integer> index = new ArrayDeque<>();
         int idx = 0;
         while (head != null) {
-            if (st.isEmpty()) {
-                st.push(head);
-                index.push(idx);
-            } else {
-                while (!st.isEmpty()) {
-                    if (head.val <= st.peek().val) {
-                        st.push(head);
-                        index.push(idx);
-                        break;
-                    } else {
-                        ans[index.pop()] = head.val;
-                        st.pop();
-                        if (st.isEmpty()) {
-                            st.push(head);
-                            index.push(idx);
-                            break;
-                        }
-                    }
-                }
+            while (!st.isEmpty() && st.peek().val < head.val) {
+                st.pop();
+                ans[index.pop()] = head.val;
             }
+            st.push(head);
+            index.push(idx);
             head = head.next;
             idx++;
         }

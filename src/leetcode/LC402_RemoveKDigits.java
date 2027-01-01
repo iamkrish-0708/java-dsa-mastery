@@ -8,14 +8,13 @@ public class LC402_RemoveKDigits {
         if (k == num.length()) {
             return "0";
         }
-        ArrayDeque<Integer> st = new ArrayDeque<>();
-        for (int i = 0; i < num.length(); i++) {
-            int n = num.charAt(i) - '0';
-            while (!st.isEmpty() && st.peek() > n && k > 0) {
+        ArrayDeque<Character> st = new ArrayDeque<>();
+        for (char ch : num.toCharArray()) {
+            while (!st.isEmpty() && k > 0 && st.peek() > ch) {
                 st.pop();
                 k--;
             }
-            st.push(n);
+            st.push(ch);
         }
         // handles edge case where string is in ascending order
         while (k > 0 && !st.isEmpty()) {
@@ -23,12 +22,12 @@ public class LC402_RemoveKDigits {
             k--;
         }
         // handles edge case where string has leading 0s
-        while (!st.isEmpty() && st.peekLast() == 0) {
+        while (!st.isEmpty() && st.peekLast() == '0') {
             st.pollLast();
         }
         StringBuilder sb = new StringBuilder();
         while (!st.isEmpty()) {
-            sb.append((char) (st.pollLast() + '0'));
+            sb.append(st.pollLast());
         }
         if (sb.length() == 0) {
             return "0";

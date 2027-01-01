@@ -20,6 +20,19 @@ public class LC2390_RemovingStarsFromAString {
         return sb.toString();
     }
 
+    public String removeStarsStringBuilder(String s) {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (ch == '*' && !sb.isEmpty()) {
+                sb.deleteCharAt(sb.length() - 1);
+            } else {
+                sb.append(ch);
+            }
+        }
+        return sb.toString();
+    }
+
     public static void main(String[] args) {
         LC2390_RemovingStarsFromAString sol = new LC2390_RemovingStarsFromAString();
         String[] tests = {
@@ -31,8 +44,9 @@ public class LC2390_RemovingStarsFromAString {
             ""
         };
         for (int i = 0; i < tests.length; i++) {
-            String res = sol.removeStars(tests[i]);
-            System.out.println("Test " + (i + 1) + ": \"" + tests[i] + "\" -> \"" + res + "\" (Expected: \"" + expected[i] + "\")");
+            String r1 = sol.removeStars(tests[i]);
+            String r2 = sol.removeStarsStringBuilder(tests[i]);
+            System.out.println("Test " + (i + 1) + ": \"" + r1 + "\" | sb: \"" + r2 + "\" (Expected: \"" + expected[i] + "\")");
         }
     }
 }
